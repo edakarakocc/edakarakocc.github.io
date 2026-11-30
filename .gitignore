@@ -15,3 +15,6 @@ dist/
 .vite/
 *.log
 *.tsbuildinfo
+
+# Local CV files
+/public/cv/

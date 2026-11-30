@@ -5,8 +5,8 @@ import { HomePortrait } from './HomePortrait'
 import './home.css'
 
 const labels = {
-  tr: { cv: 'Özgeçmiş', projects: 'Projelerim', featured: 'Öne çıkan projeler', sub: 'Fikirleri deneyime dönüştürdüğüm seçili çalışmalar.', all: 'Tümünü gör', detail: 'Projeyi incele', selected: 'Seçili proje', portfolio: 'Kişisel portfolyo' },
-  en: { cv: 'Résumé', projects: 'My projects', featured: 'Featured projects', sub: 'Selected projects where I turn ideas into experiences.', all: 'View all', detail: 'View project', selected: 'Selected project', portfolio: 'Personal portfolio' },
+  tr: { projects: 'Projelerim', featured: 'Öne çıkan projeler', sub: 'Fikirleri deneyime dönüştürdüğüm seçili çalışmalar.', all: 'Tümünü gör', detail: 'Projeyi incele', selected: 'Seçili proje', portfolio: 'Kişisel portfolyo' },
+  en: { projects: 'My projects', featured: 'Featured projects', sub: 'Selected projects where I turn ideas into experiences.', all: 'View all', detail: 'View project', selected: 'Selected project', portfolio: 'Personal portfolio' },
 }
 
 export function Home({ lang }: { lang: Language }) {
@@ -19,7 +19,6 @@ export function Home({ lang }: { lang: Language }) {
           <h1 id="home-name"><span>Eda</span>{' '}<span>Karakoç</span></h1>
           <p>{copy[lang].bio}</p>
           <div className="fh-actions">
-            <a className="fh-pill solid" href="/ozgecmis/">{t.cv} ↗</a>
             <a className="fh-pill" href="/projeler/">{t.projects} →</a>
           </div>
         </div>
