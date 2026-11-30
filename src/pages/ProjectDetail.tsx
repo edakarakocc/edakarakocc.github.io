@@ -1,13 +1,28 @@
 import { useRef, useState, type MouseEvent } from 'react'
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Github, X, ZoomIn } from 'lucide-react'
-import { categories, projectMethods, type Project } from '../data/projects'
+import { categories, projectStack, type Project } from '../data/projects'
 import { profile } from '../data/profile'
 import type { Language } from '../i18n/copy'
 import { pageCopy } from '../i18n/pages'
-import { ProjectImage } from './ProjectImage'
+import { PageHeader } from './PageHeader'
 import './project-detail.css'
 
 const assetPath = '/assets/projects/'
+type ProjectVisual = { src: string; caption: string }
+
+function Tags({ items, label }: { items: string[]; label: string }) {
+  return <ul className="detail-tags" aria-label={label}>
+    {items.map(item => <li key={item}>{item}</li>)}
+  </ul>
+}
+
+export function MissingPage({ lang, project }: { lang: Language; project: boolean }) {
+  const t = pageCopy[lang]
+  return <article className="fh-content detail"><div className="listing-inner">
+    <PageHeader label="404" title={project ? t.missing : t.missingPage} description={[]}/>
+    <a className="detail-action" href="/projeler/"><ArrowLeft size={16}/>{t.backToProjects}</a>
+  </div></article>
+}
 
 export function ProjectDetail({ project, lang }: { project: Project; lang: Language }) {
   const t = pageCopy[lang]
@@ -15,12 +30,15 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
   const dialog = useRef<HTMLDialogElement>(null)
   const opener = useRef<HTMLAnchorElement | null>(null)
   const [selected, setSelected] = useState(0)
-
-  const images = [{ src: assetPath + project.cover[lang], caption: t.poster + ' · ' + name }]
-  if (project.evidence) {
-    images.push({ src: assetPath + project.evidence.file, caption: project.evidence.caption[lang] })
-  }
-  const current = images[selected]
+  const [failed, setFailed] = useState<string[]>([])
+  const coverFile = project.cover?.[lang]
+  const cover = coverFile && !failed.includes(assetPath + coverFile)
+    ? { src: assetPath + coverFile, caption: t.poster + ' · ' + name } : undefined
+  const gallery = (project.gallery ?? []).filter(item => item.file && !failed.includes(assetPath + item.file))
+    .map(item => ({ src: assetPath + item.file, caption: item.caption[lang] }))
+  const images = cover ? [cover, ...gallery] : gallery
+  const current = images[selected] ?? images[0]
+  const stack = projectStack(project, lang)
 
   function openImage(event: MouseEvent<HTMLAnchorElement>, index: number) {
     if (!dialog.current?.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -34,72 +52,68 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
     setSelected(index => (index + direction + images.length) % images.length)
   }
 
-  function imageLink(index: number) {
-    const { src, caption } = images[index]
-    return <a className="detail-image-link" href={src} aria-label={t.enlarge + ' · ' + caption}
-      onClick={event => openImage(event, index)}>
-      <ProjectImage key={src} src={src} alt="" eager={index === 0} fallback={t.unavailable}/>
-      <span className="detail-zoom" aria-hidden="true"><ZoomIn size={18}/></span>
+  function imageLink(image: ProjectVisual, eager = false) {
+    return <a className="detail-image-link" href={image.src} aria-label={t.enlarge + ' · ' + image.caption}
+      onClick={event => openImage(event, images.indexOf(image))}>
+      <img src={image.src} alt={image.caption} loading={eager ? 'eager' : 'lazy'} decoding="async"
+        onError={() => setFailed(previous => [...previous, image.src])}/>
+      <span className="detail-zoom" aria-hidden="true"><ZoomIn size={17}/></span>
     </a>
   }
 
-  return <article className="page wrap detail">
+  return <article className="fh-content detail"><div className="listing-inner">
     <a href="/projeler/" className="project-back" aria-label={t.backToProjects}>
       <ArrowLeft size={20} aria-hidden="true"/>
     </a>
     <div className="detail-intro">
       <div>
-        <h1>{name}</h1>
-        <p className="lead">{project.summary[lang]}</p>
-        {(project.repository || project.demoUrl) && <div className="actions detail-actions">
-          {project.repository && <a className="button secondary" href={profile.github + '/' + project.repository}>
-            <Github aria-hidden="true"/> GitHub
+        <PageHeader label={project.categories.map(category => categories[category][lang]).join(' · ')}
+          title={name} description={project.summary[lang]}/>
+        <dl className="detail-meta">
+          <div><dt>{t.year}</dt><dd>{project.year}</dd></div>
+          {project.status && <div><dt>{t.projectStatus}</dt><dd>{project.status[lang]}</dd></div>}
+          {project.team && <div><dt>{t.collaboration}</dt><dd>{t.team}</dd></div>}
+        </dl>
+        {stack.length > 0 && <Tags label={t.technologies} items={stack.flatMap(group => group.items)}/>}
+        {(project.repository || project.demoUrl) && <div className="detail-actions">
+          {project.repository && <a className="detail-action" href={profile.github + '/' + project.repository}>
+            <Github size={16}/> GitHub
           </a>}
-          {project.demoUrl && <a className="button secondary" href={project.demoUrl}>
-            {t.liveProject} <ArrowUpRight aria-hidden="true"/>
-          </a>}
+          {project.demoUrl && <a className="detail-action" href={project.demoUrl}>{t.liveProject}<ArrowUpRight size={16}/></a>}
         </div>}
       </div>
-      <figure className="detail-poster">
-        {imageLink(0)}
-        <figcaption>{t.poster}</figcaption>
-      </figure>
+      {cover && <figure className="detail-poster">{imageLink(cover, true)}</figure>}
     </div>
-    <div className="detail-grid">
-      <dl className="detail-facts">
-        <div>
-          <dt>{t.category}</dt>
-          <dd>{project.categories.map(category => categories[category][lang]).join(' · ')}</dd>
-        </div>
-        <div>
-          <dt>{t.projectStatus}</dt>
-          <dd>{project.status?.[lang] ?? t.unspecified}</dd>
-        </div>
-        <div>
-          <dt>{t.collaboration}</dt>
-          <dd>{project.team ? t.team : t.unspecified}</dd>
-        </div>
-        <div>
-          <dt>{t.technologies}</dt>
-          <dd><ul className="detail-methods">{projectMethods(project, lang).map(method => <li key={method}>{method}</li>)}</ul></dd>
-        </div>
-      </dl>
+
+    {(project.detail || project.purpose || project.contribution) && <section className="detail-section">
+      <h2>{t.approach}</h2>
       <div className="detail-prose">
-        <section><h2>{t.purpose}</h2><p>{project.purpose[lang]}</p></section>
-        <section><h2>{t.approach}</h2><p>{project.detail[lang]}</p></section>
-        {project.contribution && <section><h2>{t.contribution}</h2><p>{project.contribution[lang]}</p></section>}
-      </div>
-    </div>
-    {images.length > 1 && <section className="detail-gallery" aria-labelledby="project-gallery">
-      <h2 id="project-gallery">{t.gallery}</h2>
-      <div className="detail-gallery-grid">
-        {images.slice(1).map((image, index) => <figure key={image.src}>
-          {imageLink(index + 1)}
-          <figcaption>{image.caption}</figcaption>
-        </figure>)}
+        {project.detail && <p>{project.detail[lang]}</p>}
+        {project.purpose && <><h3>{t.purpose}</h3><p>{project.purpose[lang]}</p></>}
+        {project.contribution && <><h3>{t.contribution}</h3><p>{project.contribution[lang]}</p></>}
       </div>
     </section>}
-    <dialog className="project-lightbox" ref={dialog} aria-label={t.gallery}
+    {gallery.length > 0 && <section className="detail-section">
+      <h2>{t.gallery}</h2>
+      <div className="detail-gallery-grid">
+        {gallery.map(image => <figure key={image.src}>{imageLink(image)}<figcaption>{image.caption}</figcaption></figure>)}
+      </div>
+    </section>}
+    {(project.videoUrl || project.demoUrl) && <section className="detail-section">
+      <h2>{t.demo}</h2>
+      <div className="detail-demo">
+        {project.videoUrl && <video src={project.videoUrl} controls preload="metadata" aria-label={name + ' · ' + t.demo}/>}
+        {project.demoUrl && <a className="detail-action" href={project.demoUrl}>{t.liveProject}<ArrowUpRight size={16}/></a>}
+      </div>
+    </section>}
+    {stack.length > 0 && <section className="detail-section">
+      <h2>{t.stack}</h2>
+      <dl className="detail-stack">{stack.map(group => <div key={group.label}>
+        <dt>{group.label}</dt><dd><Tags label={group.label} items={group.items}/></dd>
+      </div>)}</dl>
+    </section>}
+
+    {current && <dialog className="project-lightbox" ref={dialog} aria-label={t.gallery}
       onClose={() => opener.current?.focus({ preventScroll: true })}
       onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close() }}
       onKeyDown={event => {
@@ -119,15 +133,13 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
             </button>
           </>}
           <button className="icon-button lightbox-close" type="button" aria-label={t.close} autoFocus
-            onClick={() => dialog.current?.close()}>
-            <X aria-hidden="true"/>
-          </button>
+            onClick={() => dialog.current?.close()}><X aria-hidden="true"/></button>
         </div>
         <figure className="project-lightbox-image">
-          <ProjectImage key={current.src} src={current.src} alt={current.caption} fallback={t.unavailable}/>
+          <img src={current.src} alt={current.caption} loading="lazy"/>
           <figcaption>{current.caption}</figcaption>
         </figure>
       </div>
-    </dialog>
-  </article>
+    </dialog>}
+  </div></article>
 }

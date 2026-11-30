@@ -1,5 +1,6 @@
 export const pageCopy = {
   tr: {
+    year: 'Yıl', stack: 'Teknik altyapı', demo: 'Proje demosu', missing: 'Proje bulunamadı.', missingPage: 'Sayfa bulunamadı.',
     archiveLabel: 'ÇALIŞMALARIM',
     archiveTitle: 'Projelerim.', archiveIntro: 'Üzerinde çalıştığım, geliştirdiğim ve yeni şeyler öğrenmemi sağlayan projeler.',
     featured: 'Öne Çıkan Projeler', backToProjects: 'Projelere geri dön', viewAllProjects: 'Tüm Projeleri Görüntüle', category: 'Kategori',
@@ -17,6 +18,7 @@ export const pageCopy = {
     close: 'Önizlemeyi kapat', verify: 'Belgeyi doğrula', work: 'Projeler', role: 'Görev',
   },
   en: {
+    year: 'Year', stack: 'Technical stack', demo: 'Project demo', missing: 'Project not found.', missingPage: 'Page not found.',
     archiveLabel: 'MY WORK',
     archiveTitle: 'My projects.', archiveIntro: 'Projects I’m building, projects I’ve developed, and what I’ve learned along the way.',
     featured: 'Featured Projects', backToProjects: 'Back to projects', viewAllProjects: 'View all projects', category: 'Category',

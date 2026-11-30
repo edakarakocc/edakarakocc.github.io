@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Menu, Moon, Sun, X } from 'lucide-react'
+import { pageCopy } from './i18n/pages'
 import { copy, sectionIds, type Language } from './i18n/copy'
 import { profile } from './data/profile'
 import { getPage, pagePath, usePageNavigation } from './navigation'
@@ -10,7 +11,7 @@ import { Skills } from './pages/Skills'
 import { skillsCopy } from './i18n/skills'
 import { Home, HomeFooter } from './pages/Home'
 import { ProjectList } from './pages/Projects'
-import { ProjectDetail } from './pages/ProjectDetail'
+import { ProjectDetail, MissingPage } from './pages/ProjectDetail'
 import { Information } from './pages/Information'
 
 import './style.css'
@@ -28,7 +29,7 @@ function App() {
   const nav = useRef<HTMLElement>(null)
   const indicator = useRef<HTMLSpanElement>(null)
   const { path, hasNavigated, navigate } = usePageNavigation(setMenu)
-  const { active, project } = getPage(path)
+  const { active, project, missing } = getPage(path)
   const t = copy[lang]
   const modernHeader = active === 'hakkimda' || active === 'beceriler' || active === 'iletisim' || active === 'ana-sayfa' || active === 'projeler'
   const homeNav = lang === 'tr' ? ['Ana Sayfa', 'Hakkımda', 'Projeler', 'Beceriler', 'İletişim'] : ['Home', 'About', 'Projects', 'Skills', 'Contact']
@@ -38,13 +39,13 @@ function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    const pageTitle = active === 'hakkimda' ? homeNav[1] : active === 'beceriler' ? skillsCopy[lang].title : active === 'iletisim' ? t.contact : project?.name[lang] ?? t.nav[sectionIds.indexOf(active)]
-    document.title = active === 'ana-sayfa' ? t.title : pageTitle + ' | ' + profile.name
+    const pageTitle = missing ? (active === 'projeler' ? pageCopy[lang].missing : pageCopy[lang].missingPage) : active === 'hakkimda' ? homeNav[1] : active === 'beceriler' ? skillsCopy[lang].title : active === 'iletisim' ? t.contact : project?.name[lang] ?? t.nav[sectionIds.indexOf(active)]
+    document.title = !missing && active === 'ana-sayfa' ? t.title : pageTitle + ' | ' + profile.name
     const description = active === 'beceriler' ? skillsCopy[lang].intro : active === 'iletisim' ? t.contactIntro : project?.summary[lang] ?? (active === 'ana-sayfa' ? t.bio : document.title)
     document.querySelector('meta[name="description"]')?.setAttribute('content', description)
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://edakarakocc.github.io' + path)
     store('eda.language', lang)
-  }, [lang, t, active, project, path])
+  }, [lang, t, active, project, path, missing])
 
   useLayoutEffect(() => {
     const navigation = nav.current
@@ -112,7 +113,7 @@ function App() {
       </div>
     </header>
     <main key={path} id="main" tabIndex={-1} className={hasNavigated ? 'page-enter' : undefined} onClick={navigate}>
-      {active === 'hakkimda' ? <About lang={lang}/> : active === 'ana-sayfa' ? <Home lang={lang}/> :
+      {missing ? <MissingPage lang={lang} project={active === 'projeler'}/> : active === 'hakkimda' ? <About lang={lang}/> : active === 'ana-sayfa' ? <Home lang={lang}/> :
         active === 'beceriler' ? <Skills lang={lang}/> :
         active === 'iletisim' ? <Contact lang={lang}/> :
         active === 'projeler' ? (project ? <ProjectDetail lang={lang} project={project}/> : <ProjectList lang={lang}/>) :

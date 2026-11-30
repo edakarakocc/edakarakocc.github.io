@@ -20,8 +20,8 @@ function normalizePath(path: string) {
 export function getPage(path: string) {
   const [, slug, projectSlug] = path.split('/')
   const active = pageIds.find(id => id === slug) ?? 'ana-sayfa'
-  const project = active === 'projeler' ? projects.find(item => item.slug === projectSlug) : undefined
-  return { active, project }
+  const project = active === 'projeler' ? projects.find(item => item.slug === projectSlug && projectPath(item) === path) : undefined
+  return { active, project, missing: !routes.has(path) }
 }
 
 // Preserve previously shared section links after moving sections to standalone pages.

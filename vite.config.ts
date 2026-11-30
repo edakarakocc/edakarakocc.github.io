@@ -19,6 +19,9 @@ export default defineConfig({
         ...sectionIds.slice(1).map((id, i) => ({ path: '/' + id + '/', title: copy.tr.nav[i + 1] })),
         ...projects.map(p => ({ path: projectPath(p), title: p.name.tr })),
       ]
+      // GitHub Pages serves this file at the requested URL for unknown project slugs.
+      this.emitFile({ type: 'asset', fileName: '404.html', source: template.replace('</head>',
+        '<meta name="robots" content="noindex"></head>') })
       for (const page of pages) {
         const title = page.title.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
         this.emitFile({
