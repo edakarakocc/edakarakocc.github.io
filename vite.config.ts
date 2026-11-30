@@ -14,6 +14,7 @@ export default defineConfig({
       const template = String(home.source)
       const pages = [
         { path: '/hakkimda/', title: 'Hakkımda' },
+        { path: '/iletisim/', title: copy.tr.contact },
         { path: '/beceriler/', title: skillsCopy.tr.title },
         ...sectionIds.slice(1).map((id, i) => ({ path: '/' + id + '/', title: copy.tr.nav[i + 1] })),
         ...projects.map(p => ({ path: projectPath(p), title: p.name.tr })),
