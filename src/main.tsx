@@ -5,6 +5,8 @@ import { copy, sectionIds, type Language } from './i18n/copy'
 import { profile } from './data/profile'
 import { getPage, pagePath, usePageNavigation } from './navigation'
 import { About } from './pages/About'
+import { Skills } from './pages/Skills'
+import { skillsCopy } from './i18n/skills'
 import { Home, HomeFooter } from './pages/Home'
 import { ProjectList } from './pages/Projects'
 import { ProjectDetail } from './pages/ProjectDetail'
@@ -27,17 +29,17 @@ function App() {
   const { path, hasNavigated, navigate } = usePageNavigation(setMenu)
   const { active, project } = getPage(path)
   const t = copy[lang]
-  const modernHeader = active === 'hakkimda' || active === 'ana-sayfa' || active === 'projeler'
+  const modernHeader = active === 'hakkimda' || active === 'beceriler' || active === 'ana-sayfa' || active === 'projeler'
   const homeNav = lang === 'tr' ? ['Ana Sayfa', 'Hakkımda', 'Projeler', 'Beceriler', 'İletişim'] : ['Home', 'About', 'Projects', 'Skills', 'Contact']
   const links = modernHeader
-    ? ['/', '/hakkimda/', '/projeler/', '/egitim/', '#iletisim'].map((href, i) => ({href, label: homeNav[i], current: href === pagePath(active)}))
+    ? ['/', '/hakkimda/', '/projeler/', '/beceriler/', '#iletisim'].map((href, i) => ({href, label: homeNav[i], current: href === pagePath(active)}))
     : sectionIds.map((id, i) => ({href: pagePath(id), label: t.nav[i], current: active === id}))
 
   useEffect(() => {
     document.documentElement.lang = lang
-    const pageTitle = active === 'hakkimda' ? homeNav[1] : project?.name[lang] ?? t.nav[sectionIds.indexOf(active)]
+    const pageTitle = active === 'hakkimda' ? homeNav[1] : active === 'beceriler' ? skillsCopy[lang].title : project?.name[lang] ?? t.nav[sectionIds.indexOf(active)]
     document.title = active === 'ana-sayfa' ? t.title : pageTitle + ' | ' + profile.name
-    const description = project?.summary[lang] ?? (active === 'ana-sayfa' ? t.bio : document.title)
+    const description = active === 'beceriler' ? skillsCopy[lang].intro : project?.summary[lang] ?? (active === 'ana-sayfa' ? t.bio : document.title)
     document.querySelector('meta[name="description"]')?.setAttribute('content', description)
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://edakarakocc.github.io' + path)
     store('eda.language', lang)
@@ -110,6 +112,7 @@ function App() {
     </header>
     <main key={path} id="main" tabIndex={-1} className={hasNavigated ? 'page-enter' : undefined} onClick={navigate}>
       {active === 'hakkimda' ? <About lang={lang}/> : active === 'ana-sayfa' ? <Home lang={lang}/> :
+        active === 'beceriler' ? <Skills lang={lang}/> :
         active === 'projeler' ? (project ? <ProjectDetail lang={lang} project={project}/> : <ProjectList lang={lang}/>) :
         <Information page={active} lang={lang}/>}
     </main>

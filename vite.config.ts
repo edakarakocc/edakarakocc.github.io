@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import { sectionIds, copy } from './src/i18n/copy'
+import { skillsCopy } from './src/i18n/skills'
 import { projects, projectPath } from './src/data/projects'
 
 // Emit a directory index for every public URL so plain static hosting supports deep links.
@@ -13,6 +14,7 @@ export default defineConfig({
       const template = String(home.source)
       const pages = [
         { path: '/hakkimda/', title: 'Hakkımda' },
+        { path: '/beceriler/', title: skillsCopy.tr.title },
         ...sectionIds.slice(1).map((id, i) => ({ path: '/' + id + '/', title: copy.tr.nav[i + 1] })),
         ...projects.map(p => ({ path: projectPath(p), title: p.name.tr })),
       ]

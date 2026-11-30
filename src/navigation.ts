@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom'
 import { sectionIds, type Section } from './i18n/copy'
 import { projects, projectPath } from './data/projects'
 
-const standalonePages = ['hakkimda'] as const
+const standalonePages = ['hakkimda', 'beceriler'] as const
 type Page = Section | typeof standalonePages[number]
 
 export function pagePath(page: Page) {
