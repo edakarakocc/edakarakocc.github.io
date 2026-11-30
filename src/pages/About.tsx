@@ -3,6 +3,7 @@ import type { Language } from '../i18n/copy'
 import { aboutCopy } from '../i18n/about'
 import { profile } from '../data/profile'
 import { wallCertificates, type WallCertificate } from '../data/wallCertificates'
+import { PageHeader } from './PageHeader'
 import './about.css'
 
 type LangProps = {lang: Language}
@@ -10,11 +11,7 @@ type LangProps = {lang: Language}
 function AboutIntro({lang}: LangProps) {
   const t = aboutCopy[lang]
   return <section className="ab-intro ab-width" aria-labelledby="ab-heading">
-    <div className="ab-bio">
-      <span className="ab-label">{t.about}</span>
-      <h1 id="ab-heading">{t.headline}</h1>
-      {t.intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-    </div>
+    <PageHeader label={t.about} title={t.headline} description={t.intro} titleId="ab-heading"/>
     <section className="ab-profile-card" aria-labelledby="ab-profile-title">
       <h2 id="ab-profile-title">{t.educationAndLanguages}</h2>
       <dl className="ab-grade">
