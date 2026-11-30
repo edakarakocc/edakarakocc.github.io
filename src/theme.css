@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light;
+  --navy: #142b52;
+  --blue: #3978d8;
+  --blue-light: #73a9f5;
+  --ice: #dce8f8;
+  --off-white: #f6f7f5;
+  --midnight: #090d16;
+
+  --paper: var(--off-white);
+  --ink: #111820;
+  --muted: #566273;
+  --accent: var(--navy);
+  --interaction: var(--blue);
+  --blue-deep: color-mix(in srgb, var(--blue) 62%, var(--navy));
+  --link: var(--blue-deep);
+  --frame-deep: color-mix(in srgb, var(--navy) 88%, var(--ice));
+  --frame-steel: color-mix(in srgb, var(--navy) 73%, var(--ice));
+  --frame-blue: var(--blue-deep);
+  --wall: #f1f1ed;
+  --surface: #edf0f6;
+  --bar-bg: #fdfdfc;
+  --card: #fff;
+  --rule: #d7deea;
+  --card-edge: #e0e6ef;
+  --chip: #eef1f7;
+  --mat: #f1f2f6;
+  --back: var(--ice);
+  --outline: #7a8ca8;
+  --button: var(--navy);
+  --button-text: #fff;
+  --grid: color-mix(in srgb, var(--navy) 6%, transparent);
+  --shadow: var(--navy);
+  --scrim: var(--midnight);
+
+  --page: var(--paper);
+  --text: var(--ink);
+  --sub: var(--muted);
+  --edge: var(--rule);
+}
+
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --paper: var(--midnight);
+  --ink: #eef2fa;
+  --muted: #b4bfd2;
+  --accent: var(--ice);
+  --interaction: var(--blue-light);
+  --link: #a7caff;
+  --surface: #131e30;
+  --bar-bg: #0d1421;
+  --card: #111a2a;
+  --wall: color-mix(in srgb, var(--navy) 32%, var(--card));
+  --rule: #2c3a51;
+  --card-edge: #26344a;
+  --chip: #1a273d;
+  --mat: #182235;
+  --back: #23334f;
+  --outline: #8497b8;
+  --button: var(--accent);
+  --button-text: var(--midnight);
+  --grid: color-mix(in srgb, var(--ice) 7%, transparent);
+  --shadow: #000;
+}
