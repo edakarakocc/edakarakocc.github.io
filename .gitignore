@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.DS_Store
+
+# Local secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+
+# Local caches and logs
+.vite/
+*.log
+*.tsbuildinfo

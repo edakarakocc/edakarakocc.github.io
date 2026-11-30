@@ -1,0 +1,30 @@
+import { defineConfig } from 'vite'
+import { sectionIds, copy } from './src/i18n/copy'
+import { projects, projectPath } from './src/data/projects'
+
+// Emit a directory index for every public URL so plain static hosting supports deep links.
+export default defineConfig({
+  plugins: [{
+    name: 'portfolio-static-pages',
+    enforce: 'post',
+    generateBundle(_, bundle) {
+      const home = bundle['index.html']
+      if (!home || home.type !== 'asset') throw new Error('Missing homepage in Vite output')
+      const template = String(home.source)
+      const pages = [
+        { path: '/hakkimda/', title: 'Hakkımda' },
+        ...sectionIds.slice(1).map((id, i) => ({ path: '/' + id + '/', title: copy.tr.nav[i + 1] })),
+        ...projects.map(p => ({ path: projectPath(p), title: p.name.tr })),
+      ]
+      for (const page of pages) {
+        const title = page.title.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+        this.emitFile({
+          type: 'asset',
+          fileName: page.path.slice(1) + 'index.html',
+          source: template.replace('<title>Eda Karakoç | Kişisel Portfolyo</title>', '<title>' + title + ' | Eda Karakoç</title>')
+            .replace('href="https://edakarakocc.github.io/"', 'href="https://edakarakocc.github.io' + page.path + '"'),
+        })
+      }
+    },
+  }],
+})

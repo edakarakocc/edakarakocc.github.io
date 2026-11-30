@@ -1,0 +1,182 @@
+.detail {
+  --detail-spacing: clamp(28px, 4vw, 56px);
+}
+
+.detail-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(24px, 5vw, 74px);
+  row-gap: 28px;
+  padding-block: 18px var(--detail-spacing);
+}
+
+.detail-intro h1 {
+  font-size: clamp(3rem, 5.15vw, 5.35rem);
+  line-height: 1.04;
+  overflow-wrap: anywhere;
+}
+
+.detail-intro .lead {
+  max-width: 42ch;
+  margin-top: 18px;
+  color: var(--muted);
+}
+
+.detail-actions {margin-top: 22px}
+.detail-actions .button {min-height: 44px}
+
+.detail-poster, .detail-gallery figure, .project-lightbox-image {margin: 0}
+.detail figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.detail-image-link {
+  display: grid;
+  position: relative;
+  align-items: center;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  background: var(--surface);
+  cursor: zoom-in;
+}
+.detail-poster .detail-image-link {aspect-ratio: 16 / 9}
+.detail-poster .detail-image-link img {height: 100%}
+.detail-image-link img {
+  display: block;
+  width: 100%;
+  object-fit: contain;
+}
+.detail-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: var(--mat);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--accent);
+}
+
+.detail-grid, .detail-gallery {
+  border-top: 1px solid var(--rule);
+  padding-block: var(--detail-spacing);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 2fr);
+  gap: clamp(28px, 6vw, 86px);
+  align-items: start;
+}
+
+.detail-facts {
+  margin: 0;
+  padding: 6px 20px;
+  background: var(--surface);
+  border-inline-start: 2px solid var(--accent);
+}
+.detail-facts > div {padding-block: 14px}
+.detail-facts > div + div {border-top: 1px solid var(--rule)}
+.detail-facts dt {font-size: .93rem;font-weight: 600;color: var(--accent)}
+.detail-facts dd {margin: 3px 0 0;font-size: 1.06rem}
+
+.detail-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.detail-methods li {
+  padding: 3px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  font-size: .92rem;
+}
+
+.detail-prose h2, .detail-gallery h2 {
+  font-size: clamp(1.85rem, 3vw, 2.65rem);
+}
+.detail-prose p {
+  max-width: 64ch;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.detail-prose section + section {margin-top: clamp(24px, 3vw, 40px)}
+.detail-gallery {padding-bottom: 0}
+.detail-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 22px;
+  margin-top: 20px;
+}
+.detail-gallery-grid figure {width: 100%;max-width: 760px}
+.detail-gallery-grid img {
+  max-height: 450px;
+  background: var(--mat);
+}
+
+html:has(.project-lightbox[open]) {overflow: hidden}
+.project-lightbox {
+  width: min(1050px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  overscroll-behavior: contain;
+}
+.project-lightbox::backdrop {background: rgb(15 18 14 / 80%)}
+.project-lightbox-panel {padding: clamp(10px, 2vw, 22px)}
+.project-lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: .94rem;
+  font-variant-numeric: tabular-nums;
+}
+.project-lightbox-controls .icon-button {
+  width: 44px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+.project-lightbox-controls .icon-button:hover {border-color: var(--accent)}
+.lightbox-close {margin-inline-start: auto}
+.project-lightbox-image img {
+  display: block;
+  width: 100%;
+  height: min(68dvh, 690px);
+  object-fit: contain;
+  background: var(--surface);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .detail-image-link {transition: transform .18s ease, border-color .18s ease}
+  .detail-image-link:hover {transform: translateY(-2px);border-color: var(--accent)}
+}
+
+@media (max-width: 800px) {
+  .detail-intro, .detail-grid {grid-template-columns: minmax(0, 1fr)}
+  .detail-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+    padding-inline: 14px;
+  }
+  .detail-facts > div:nth-child(2) {border-top: 0}
+  .detail-intro h1 {font-size: clamp(2.6rem, 8.7vw, 3.8rem)}
+  .detail-intro .lead {margin-top: 13px}
+  .project-lightbox-image img {height: auto;max-height: 68dvh}
+}
