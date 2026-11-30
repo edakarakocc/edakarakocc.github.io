@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Menu, Moon, Sun, X } from 'lucide-react'
-import { copy, sectionIds, type Language, type Section } from './i18n/copy'
+import { copy, sectionIds, type Language } from './i18n/copy'
 import { profile } from './data/profile'
-import { projects } from './data/projects'
+import { getPage, pagePath, usePageNavigation } from './navigation'
 import { About } from './pages/About'
 import { Home, HomeFooter } from './pages/Home'
 import { ProjectList } from './pages/Projects'
@@ -16,38 +16,52 @@ function store(key: string, value: string) {
   try { localStorage.setItem(key, value) } catch { /* Preferences still apply to this visit. */ }
 }
 
-const pathname = location.pathname.replace(/\/index\.html$/, '/')
-const [, slug, projectSlug] = pathname.split('/')
-const about = slug === 'hakkimda'
-const active = about ? 'hakkimda' : sectionIds.find(id => id === slug) ?? 'ana-sayfa'
-const project = active === 'projeler' ? projects.find(p => p.slug === projectSlug) : undefined
-function pagePath(page: Section) { return page === 'ana-sayfa' ? '/' : '/' + page + '/' }
-
-// Preserve previously shared section links after moving sections to standalone pages.
-if (pathname === '/') {
-  const legacy = sectionIds.find(id => '#' + id === location.hash)
-  if (legacy && legacy !== 'ana-sayfa') location.replace(pagePath(legacy))
-}
-
 function App() {
   const [lang, setLang] = useState<Language>(document.documentElement.lang === 'en' ? 'en' : 'tr')
   const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark')
   const [menu, setMenu] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
   const header = useRef<HTMLElement>(null)
+  const nav = useRef<HTMLElement>(null)
+  const indicator = useRef<HTMLSpanElement>(null)
+  const { path, hasNavigated, navigate } = usePageNavigation(setMenu)
+  const { active, project } = getPage(path)
   const t = copy[lang]
-  const modernHeader = about || active === 'ana-sayfa'
+  const modernHeader = active === 'hakkimda' || active === 'ana-sayfa' || active === 'projeler'
   const homeNav = lang === 'tr' ? ['Ana Sayfa', 'Hakkımda', 'Projeler', 'Beceriler', 'İletişim'] : ['Home', 'About', 'Projects', 'Skills', 'Contact']
   const links = modernHeader
-    ? ['/', '/hakkimda/', '/projeler/', '/egitim/', '#iletisim'].map((href, i) => ({href, label: homeNav[i], current: i === (about ? 1 : 0)}))
+    ? ['/', '/hakkimda/', '/projeler/', '/egitim/', '#iletisim'].map((href, i) => ({href, label: homeNav[i], current: href === pagePath(active)}))
     : sectionIds.map((id, i) => ({href: pagePath(id), label: t.nav[i], current: active === id}))
 
   useEffect(() => {
     document.documentElement.lang = lang
-    document.title = active === 'hakkimda' ? homeNav[1] + ' | ' + profile.name : active === 'ana-sayfa' ? t.title : (project?.name[lang] ?? t.nav[sectionIds.indexOf(active)]) + ' | ' + profile.name
-    document.querySelector('meta[name="description"]')?.setAttribute('content', project?.summary[lang] ?? (active === 'ana-sayfa' ? t.bio : document.title))
+    const pageTitle = active === 'hakkimda' ? homeNav[1] : project?.name[lang] ?? t.nav[sectionIds.indexOf(active)]
+    document.title = active === 'ana-sayfa' ? t.title : pageTitle + ' | ' + profile.name
+    const description = project?.summary[lang] ?? (active === 'ana-sayfa' ? t.bio : document.title)
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://edakarakocc.github.io' + path)
     store('eda.language', lang)
-  }, [lang, t])
+  }, [lang, t, active, project, path])
+
+  useLayoutEffect(() => {
+    const navigation = nav.current
+    const line = indicator.current
+    if (!navigation || !line) return
+    const current = navigation.querySelector<HTMLAnchorElement>('[aria-current="page"]')
+    if (!current) return
+    function positionLine() {
+      if (!current?.offsetWidth || !line) return
+      line.style.setProperty('--nav-x', current.offsetLeft + 'px')
+      line.style.setProperty('--nav-width', current.offsetWidth + 'px')
+      line.style.setProperty('--nav-row-top', current.offsetTop + 'px')
+      line.style.setProperty('--nav-row-height', current.offsetHeight + 'px')
+    }
+    positionLine()
+    const observer = new ResizeObserver(positionLine)
+    observer.observe(navigation)
+    navigation.querySelectorAll('a').forEach(link => observer.observe(link))
+    return () => observer.disconnect()
+  }, [active, lang, modernHeader, menu])
 
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
@@ -74,11 +88,12 @@ function App() {
 
   return <>
     <a className="skip" href="#main">{t.skip}</a>
-    <header ref={header} className={modernHeader ? 'fh-header' : undefined}>
+    <header ref={header} className={modernHeader ? 'fh-header' : undefined} onClick={navigate}>
       <div className="bar">
         <a className="monogram" href="/" aria-label={profile.name} onClick={() => setMenu(false)}>{modernHeader ? 'edakarakocc' : <>ek<span>.</span></>}</a>
-        <nav id="navigation" aria-label={t.navigation} className={menu ? 'expanded' : ''}>
+        <nav ref={nav} id="navigation" aria-label={t.navigation} className={menu ? 'expanded' : ''} data-navigated={hasNavigated || undefined}>
           {links.map(link => <a key={link.href} href={link.href} onClick={() => setMenu(false)} aria-current={link.current ? 'page' : undefined}>{link.label}</a>)}
+          <span ref={indicator} className="nav-indicator" aria-hidden="true"/>
         </nav>
         <div className="controls">
           <div className="languages" role="group" aria-label={t.language}>
@@ -93,7 +108,7 @@ function App() {
         </div>
       </div>
     </header>
-    <main id="main" tabIndex={-1}>
+    <main key={path} id="main" tabIndex={-1} className={hasNavigated ? 'page-enter' : undefined} onClick={navigate}>
       {active === 'hakkimda' ? <About lang={lang}/> : active === 'ana-sayfa' ? <Home lang={lang}/> :
         active === 'projeler' ? (project ? <ProjectDetail lang={lang} project={project}/> : <ProjectList lang={lang}/>) :
         <Information page={active} lang={lang}/>}
