@@ -1,0 +1,32 @@
+.listing-inner {
+  width: min(90%, 1152px);
+  margin-inline: auto;
+  padding-block-start: clamp(32px, 4vw, 52px);
+}
+.page-heading > span {
+  display: block;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.page-heading h1 {
+  margin: 12px 0 0;
+  font: 400 52px/1.1 var(--display);
+  letter-spacing: -.035em;
+}
+.page-heading p {
+  margin-top: 10px;
+  color: var(--sub);
+  font-size: 18px;
+  line-height: 1.5;
+}
+@media (max-width: 1099px) {
+  .page-heading h1 { font-size: clamp(38px, calc(28px + 2vw), 50px) }
+  .page-heading p { font-size: clamp(16px, calc(14px + .33vw), 18px) }
+}
+@media (max-width: 640px) {
+  .listing-inner { width: 88% }
+}

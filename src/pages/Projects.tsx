@@ -1,37 +1,32 @@
-import { categories, featured, projects, projectMethods, projectPath, type Project } from '../data/projects'
+import { categories, projects, projectMethods, projectPath, type Project } from '../data/projects'
 import type { Language } from '../i18n/copy'
 import { pageCopy } from '../i18n/pages'
+import { PageHeader } from './PageHeader'
 import { ProjectImage } from './ProjectImage'
+import './projects.css'
 
-export function FeaturedProjects({ lang }: { lang: Language }) {
+function ProjectCard({ project, lang, eager }: { project: Project; lang: Language; eager: boolean }) {
   const t = pageCopy[lang]
-  return <section className="feature-band" aria-labelledby="featured-heading"><div className="wrap featured">
-    <h2 id="featured-heading">{t.featured}</h2>
-    <div className="project-list featured-list">{featured.map(p => (
-      <ProjectCard key={p.slug} p={p} lang={lang} eager={false}/>
-    ))}</div>
-    <a className="text-link featured-all" href="/projeler/">{t.viewAllProjects}</a>
-  </div></section>
-}
+  const path = projectPath(project)
+  const name = project.name[lang]
+  const cover = '/assets/projects/' + project.cover[lang]
+  const status = [project.status?.[lang], project.team && t.team].filter(Boolean).join(' · ')
 
-function ProjectCard({ p, lang, eager }: { p: Project; lang: Language; eager: boolean }) {
-  const t = pageCopy[lang]
-  const path = projectPath(p)
-  const statuses = [p.status?.[lang], p.team ? t.team : undefined].filter(Boolean)
-  const cover = '/assets/projects/' + p.cover[lang]
-  return <article className="work-row">
-    <a className="project-cover" href={path} aria-label={p.name[lang] + ' · ' + t.details}>
-      <ProjectImage key={cover} src={cover} alt="" fallback={p.name[lang]} eager={eager}/>
+  return <article className="fh-card">
+    <a className="fh-cover" href={path} aria-label={name}>
+      <ProjectImage key={cover} src={cover} alt="" fallback={name} eager={eager}/>
     </a>
-    <div className="work-copy">
-      <p className="work-meta">{p.categories.map(category => categories[category][lang]).join(' · ')}</p>
-      <h3><a href={path}>{p.name[lang]}</a></h3>
-      <p className="work-summary">{p.summary[lang]}</p>
-      <p className="methods">{projectMethods(p, lang).join(' · ')}</p>
-      <div className="work-foot">
-        {statuses.length > 0 && <ul className="work-status" aria-label={t.projectStatus}>{statuses.map(label => <li key={label}>{label}</li>)}</ul>}
-        <a className="text-link" href={path} aria-label={p.name[lang] + ' · ' + t.details}>{t.details}</a>
+    <div className="fh-card-body">
+      <div>
+        <h3><a href={path}>{name}</a></h3>
+        <p className="fh-category">{project.categories.map(category => categories[category][lang]).join(' · ')}</p>
       </div>
+      <p>{project.summary[lang]}</p>
+      <ul aria-label={t.technologies}>
+        {projectMethods(project, lang).map(method => <li key={method}>{method}</li>)}
+      </ul>
+      {status && <p className="archive-status">{status}</p>}
+      <a className="fh-detail" href={path} aria-label={t.details + ' · ' + name}>{t.details} <span aria-hidden="true">↗</span></a>
     </div>
   </article>
 }
@@ -40,13 +35,17 @@ const years = [...new Set(projects.map(project => project.year))].sort((a, b) =>
 
 export function ProjectList({ lang }: { lang: Language }) {
   const t = pageCopy[lang]
-  return <article className="page wrap archive"><h1>{t.work}</h1>
-    {years.map(year => <section className="year-group" key={year} aria-labelledby={'year-' + year}>
-      <h2 id={'year-' + year}>{year}</h2>
-      <div className="project-list">{projects.filter(p => p.year === year).map((p, index) => (
-        <ProjectCard key={p.slug} p={p} lang={lang} eager={year === years[0] && index < 2}/>
-      ))}</div>
-    </section>)}
+  return <article className="fh-content project-archive">
+    <div className="listing-inner archive-inner">
+      <PageHeader label={t.archiveLabel} title={t.archiveTitle} description={t.archiveIntro}/>
+      {years.map(year => <section className="archive-year" key={year} aria-labelledby={'year-' + year}>
+        <h2 id={'year-' + year}>{year}</h2>
+        <div className="fh-cards">
+          {projects.filter(project => project.year === year).map((project, index) => (
+            <ProjectCard key={project.slug} project={project} lang={lang} eager={year === years[0] && index < 3}/>
+          ))}
+        </div>
+      </section>)}
+    </div>
   </article>
 }
-

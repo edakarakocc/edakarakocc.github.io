@@ -1,5 +1,7 @@
 export const pageCopy = {
   tr: {
+    archiveLabel: 'ÇALIŞMALARIM',
+    archiveTitle: 'Projelerim.', archiveIntro: 'Üzerinde çalıştığım, geliştirdiğim ve yeni şeyler öğrenmemi sağlayan projeler.',
     featured: 'Öne Çıkan Projeler', backToProjects: 'Projelere geri dön', viewAllProjects: 'Tüm Projeleri Görüntüle', category: 'Kategori',
     collaboration: 'Çalışma biçimi', unspecified: 'Belirtilmedi', liveProject: 'Uygulamayı aç',
     gallery: 'Proje görselleri', poster: 'Proje afişi', enlarge: 'Görseli büyüt',
@@ -15,6 +17,8 @@ export const pageCopy = {
     close: 'Önizlemeyi kapat', verify: 'Belgeyi doğrula', work: 'Projeler', role: 'Görev',
   },
   en: {
+    archiveLabel: 'MY WORK',
+    archiveTitle: 'My projects.', archiveIntro: 'Projects I’m building, projects I’ve developed, and what I’ve learned along the way.',
     featured: 'Featured Projects', backToProjects: 'Back to projects', viewAllProjects: 'View all projects', category: 'Category',
     collaboration: 'Collaboration', unspecified: 'Not specified', liveProject: 'Open application',
     gallery: 'Project visuals', poster: 'Project poster', enlarge: 'Enlarge image',
