@@ -1,19 +1,20 @@
 /* Coordinates are relative to the 538 × 574 portrait composition. */
 .hp-scene {position:relative;aspect-ratio:538 / 574;container-type:inline-size;isolation:isolate}
-.hp-arch,.hp-terminal,.hp-badge,.hp-cube,.hp-location {position:absolute}
+.hp-arch,.hp-location {position:absolute}
 .hp-arch {
   left:8.92%;top:4.53%;width:81.78%;height:90.59%;overflow:hidden;
-  border-radius:50% 50% 4% 4% / 42.31% 42.31% 3.4% 3.4%;background:#152b56;
+  border-radius:50% 50% 4% 4% / 42.31% 42.31% 3.4% 3.4%;background:var(--navy);
+  box-shadow:
+    0 10px 24px color-mix(in srgb, var(--shadow) 16%, transparent),
+    0 2px 5px color-mix(in srgb, var(--shadow) 10%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--blue) 26%, transparent);
 }
 .hp-arch img {
   position:absolute;display:block;max-width:none;width:114%;height:auto;left:-7%;bottom:0;
 }
-.hp-terminal {left:0;top:19.34%;width:20.07%}
-.hp-badge {left:76.5%;top:2%;width:17.47%}
-.hp-cube {left:83.64%;top:83.97%;width:16.36%}
 .hp-location {
   left:13.01%;top:83.28%;display:inline-flex;align-items:center;justify-content:center;gap:1.48cqw;
   min-width:25.28%;height:6.8%;padding-inline:2.4cqw;border-radius:999px;
-  background:#fbfcf4;color:#25352b;font:500 2.42cqw/1 Inter,sans-serif;white-space:nowrap;
+  background:var(--off-white);color:var(--navy);font:500 2.42cqw/1 Inter,sans-serif;white-space:nowrap;
 }
 .hp-location svg {width:2.97cqw;height:2.97cqw;stroke-width:2}
