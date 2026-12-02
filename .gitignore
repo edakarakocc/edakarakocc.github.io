@@ -16,5 +16,7 @@ dist/
 *.log
 *.tsbuildinfo
 
-# Local CV files
-/public/cv/
+# Keep other CV files local
+/public/cv/*
+!/public/cv/eda-karakoc-cv-tr.pdf
+!/public/cv/eda-karakoc-resume-en.pdf
