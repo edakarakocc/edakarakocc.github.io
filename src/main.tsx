@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { pageCopy } from './i18n/pages'
 import { copy, sectionIds, type Language } from './i18n/copy'
-import { profile } from './data/profile'
+import { formatPageTitle, profile } from './data/profile'
 import { getPage, pagePath, usePageNavigation } from './navigation'
 import { About } from './pages/About'
 import { Contact } from './pages/Contact'
@@ -40,7 +40,7 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = lang
     const pageTitle = missing ? (active === 'projeler' ? pageCopy[lang].missing : pageCopy[lang].missingPage) : active === 'hakkimda' ? homeNav[1] : active === 'beceriler' ? skillsCopy[lang].title : active === 'iletisim' ? t.contact : project?.name[lang] ?? t.nav[sectionIds.indexOf(active)]
-    document.title = !missing && active === 'ana-sayfa' ? profile.siteTitle : pageTitle + ' | ' + profile.name
+    document.title = formatPageTitle(!missing && active === 'ana-sayfa' ? profile.name : pageTitle)
     const description = active === 'beceriler' ? skillsCopy[lang].intro : active === 'iletisim' ? t.contactIntro : project?.summary[lang] ?? (active === 'ana-sayfa' ? t.bio : document.title)
     document.querySelector('meta[name="description"]')?.setAttribute('content', description)
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://edakarakocc.github.io' + path)

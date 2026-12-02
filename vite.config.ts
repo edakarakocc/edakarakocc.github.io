@@ -1,8 +1,14 @@
 import { defineConfig } from 'vite'
 import { sectionIds, copy } from './src/i18n/copy'
+import { pageCopy } from './src/i18n/pages'
 import { skillsCopy } from './src/i18n/skills'
 import { projects, projectPath } from './src/data/projects'
-import { profile } from './src/data/profile'
+import { formatPageTitle } from './src/data/profile'
+
+function withPageTitle(template: string, name: string) {
+  const title = formatPageTitle(name).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+  return template.replace(/<title>[^<]*<\/title>/, () => '<title>' + title + '</title>')
+}
 
 // Emit a directory index for every public URL so plain static hosting supports deep links.
 export default defineConfig({
@@ -21,14 +27,13 @@ export default defineConfig({
         ...projects.map(p => ({ path: projectPath(p), title: p.name.tr })),
       ]
       // GitHub Pages serves this file at the requested URL for unknown project slugs.
-      this.emitFile({ type: 'asset', fileName: '404.html', source: template.replace('</head>',
-        '<meta name="robots" content="noindex"></head>') })
+      this.emitFile({ type: 'asset', fileName: '404.html', source: withPageTitle(template, pageCopy.tr.missingPage)
+        .replace('</head>', '<meta name="robots" content="noindex"></head>') })
       for (const page of pages) {
-        const title = page.title.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
         this.emitFile({
           type: 'asset',
           fileName: page.path.slice(1) + 'index.html',
-          source: template.replace('<title>' + profile.siteTitle + '</title>', '<title>' + title + ' | ' + profile.name + '</title>')
+          source: withPageTitle(template, page.title)
             .replace('href="https://edakarakocc.github.io/"', 'href="https://edakarakocc.github.io' + page.path + '"'),
         })
       }
