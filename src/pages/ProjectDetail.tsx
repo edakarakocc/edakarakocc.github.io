@@ -43,6 +43,7 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
   const stack = projectStack(project, lang)
   const highlights = project.highlights ?? stack.flatMap(group => group.items)
   const overview = project.overview ?? (project.detail ? [project.detail] : [])
+  const repositoryUrl = project.repositoryUrl ?? (project.repository && profile.github + '/' + project.repository)
 
   function centerGalleryImage(index: number, behavior: ScrollBehavior) {
     const track = galleryTrack.current
@@ -155,14 +156,14 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
       {galleryDots()}
     </section>}
 
-    {(overview.length > 0 || project.purpose || project.contribution || project.repository) && <section className="detail-section detail-overview">
+    {(overview.length > 0 || project.purpose || project.contribution || repositoryUrl) && <section className="detail-section detail-overview">
       <h2>{t.approach}</h2>
       <div className="detail-prose">
         {overview.map(paragraph => <p key={paragraph.en}>{paragraph[lang]}</p>)}
         {project.purpose && <><h3>{t.purpose}</h3><p>{project.purpose[lang]}</p></>}
         {project.contribution && <><h3>{t.contribution}</h3><p>{project.contribution[lang]}</p></>}
-        {project.repository && <div className="detail-actions">
-          <a className="detail-action" href={profile.github + '/' + project.repository}>
+        {repositoryUrl && <div className="detail-actions">
+          <a className="detail-action" href={repositoryUrl}>
             <Github size={16} aria-hidden="true"/> GitHub
           </a>
         </div>}
@@ -173,6 +174,17 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
       <ul className="detail-prose detail-features">
         {project.features?.map(feature => <li key={feature.en}>{feature[lang]}</li>)}
       </ul>
+    </section>}
+    {project.evaluation && <section className="detail-section detail-overview">
+      <h2>{lang === 'tr' ? 'Deneysel sonuçlar' : 'Experimental results'}</h2>
+      <div className="detail-prose">
+        {project.evaluation.notes.map(note => <p key={note.en}>{note[lang]}</p>)}
+        <div className="detail-actions">
+          <a className="detail-action" href={project.evaluation.source}>
+            {lang === 'tr' ? 'Deney kayıtları' : 'Evaluation notes'} <ArrowUpRight size={16} aria-hidden="true"/>
+          </a>
+        </div>
+      </div>
     </section>}
     {stack.length > 0 && <section className="detail-section">
       <h2>{t.stack}</h2>

@@ -34,6 +34,7 @@ export type Project = {
   detail?: Localized
   overview?: Localized[]
   features?: Localized[]
+  evaluation?: { notes: Localized[]; source: string }
   highlights?: string[]
   categories: Category[]
   stack: Stack
@@ -47,6 +48,7 @@ export type Project = {
   members?: { name: string; contribution: Localized; github: string; portfolio: string }[]
   status?: Localized
   repository?: string
+  repositoryUrl?: string
   videoUrl?: string
   demoUrl?: string
 }
@@ -176,8 +178,76 @@ export const projects: Project[] = [
     cover: bilingual('covers/optimized/deepfake-detection-tr.webp', 'covers/optimized/deepfake-detection-en.webp'),
     flushCover: true,
     summary: bilingual('Görüntü ve videolarda yüz manipülasyonu tespiti.', 'Detecting facial manipulation in images and videos.'),
-    detail: bilingual('Bu ekip çalışmasında gerçek ve manipüle edilmiş yüzleri ayırt etmek için derin öğrenme yaklaşımlarını inceliyoruz. Proje, EfficientNet modellerini, SBI, Grad-CAM ve videolar için adaptif kare analizini kapsıyor.', 'In this team project, we study deep learning approaches to distinguishing real faces from manipulated ones. The work covers EfficientNet models, SBI, Grad-CAM and adaptive frame analysis for video.'),
-    categories: ['ai','security'], stack: { models: ['EfficientNet-B0', 'EfficientNet-B4', 'SBI', 'Grad-CAM'] },
+    detailSummary: bilingual(
+      'Fotoğraf ve videolardaki yüz manipülasyonlarını inceleyen, yerel çalışan bir analiz stüdyosu.',
+      'A locally running analysis studio for investigating facial manipulation in photos and videos.',
+    ),
+    overview: [
+      bilingual(
+        'Bu ekip projesi, fotoğraf ve video için iki ayrı model hattını Deepfake Analiz Studio’da bir araya getiriyor. Apple Silicon’da fotoğraf analizi ve Grad-CAM CPU’da çalışıyor. Depodaki video akışı Windows ve NVIDIA CUDA gerektiriyor.',
+        'This team project brings separate photo and video pipelines into Deepfake Analysis Studio. Photo analysis and Grad-CAM run on the CPU on Apple Silicon. The repository’s video pipeline requires Windows and NVIDIA CUDA.',
+      ),
+      bilingual(
+        'Mac’teki örnek çalıştırmada NASA’nın kamu malı Eileen Collins fotoğrafı GERÇEK olarak sınıflandırıldı. Studio, FAKE skorunu yuvarlayarak %0,0 gösterdi.',
+        'In the sample Mac run, the model classified NASA’s public-domain Eileen Collins photo as REAL. Studio displayed a rounded FAKE score of 0.0%.',
+      ),
+      bilingual(
+        'Galerideki video ekranları, Studio’nun deneysel CPU çalıştırmasında NASA Johnson’ın “NASA Astronauts” videosundan alınan bir kesiti gösteriyor. Özgün SBI ve RetinaFace ağırlıklarıyla geçerli 6 kare işlendi. Studio sonucu GERÇEK, FAKE skorunu ise yuvarlayarak %0,1 gösterdi.',
+        'The video screenshots show a clip from NASA Johnson’s “NASA Astronauts” in an experimental CPU run of Studio. The original SBI and RetinaFace weights processed six valid frames. Studio displayed a REAL prediction and a rounded FAKE score of 0.1%.',
+      ),
+    ],
+    features: [
+      bilingual(
+        'Fotoğraf: V3 Robust EfficientNet-B0, görüntünün tamamını 224 × 224 piksele ölçekleyip ImageNet normalizasyonuyla sınıflandırır.',
+        'Photo: V3 Robust EfficientNet-B0 resizes the full image to 224 × 224 pixels and applies ImageNet normalization before classification.',
+      ),
+      bilingual(
+        'Video: Celeb-DF üzerinde ince ayarlanan SBI EfficientNet-B4, RetinaFace ile algılanan yüzleri inceler. İlk altı karede eksik veri veya belirsiz skor varsa en fazla on iki kareye çıkar. Üçten az geçerli karede karar vermez.',
+        'Video: SBI EfficientNet-B4, fine-tuned on Celeb-DF, analyzes faces detected by RetinaFace. It starts with six frames and expands to up to twelve when valid frames are missing or the score is uncertain. It abstains if fewer than three frames are valid.',
+      ),
+      bilingual(
+        'Grad-CAM: Tahmin edilen sınıfa katkı veren bölgeleri son konvolüsyon katmanından görselleştirir. Isı haritası manipülasyon maskesi değildir ve model skoru kalibre edilmiş bir olasılık değildir.',
+        'Grad-CAM: The final convolutional layer highlights regions that contribute to the predicted class. The heatmap does not segment manipulation, and the model score is not a calibrated probability.',
+      ),
+    ],
+    evaluation: {
+      notes: [
+        bilingual(
+          'V3 tarihsel CLEAN fotoğraf testi 20.000 örnekte %99,635 doğruluk verdi. Önceki test gözlemleri V3’ün veri artırma tasarımını etkilediği için bu bağımsız bir dış değerlendirme değildir.',
+          'V3 achieved 99.635% accuracy on 20,000 photos in the historical CLEAN test. Earlier observations on that test informed V3’s data augmentation, so it is not an independent external evaluation.',
+        ),
+        bilingual(
+          'SBI adaptif video hattı VIDEO-HOLDOUT kümesinde 518 videoda %97,4903 doğruluk verdi. Ayrım tam kişi bağımsızlığı sağlamaz. Fotoğraf ve video sonuçları farklı görev ve veri kümelerine aittir.',
+          'The adaptive SBI video pipeline achieved 97.4903% accuracy on 518 VIDEO-HOLDOUT videos. The split is not fully identity independent. The photo and video figures describe different tasks and datasets.',
+        ),
+        bilingual(
+          'Sekiz haricî face-swap çiftindeki sekiz sahte örneği de hem V3 hem de araştırma amaçlı SBI fotoğraf varyantı kaçırdı. Bu küçük dış test, geliştirilen yöntemlerin genelleme sınırını gösteriyor.',
+          'Both V3 and the research-only SBI photo variant missed all eight manipulated images in an external test of eight face-swap pairs. This small test illustrates a limitation in generalization.',
+        ),
+      ],
+      source: 'https://github.com/ilhanbuilds/deepfake-image-detection/blob/4361395f3934312a678671b29e652e9c50771afd/docs/ARASTIRMA_NOTLARI.md',
+    },
+    repositoryUrl: 'https://github.com/ilhanbuilds/deepfake-image-detection',
+    categories: ['ai','security'],
+    highlights: ['EfficientNet-B0', 'EfficientNet-B4', 'SBI', 'Grad-CAM'],
+    stack: {
+      languages: ['Python'],
+      interface: ['HTML', 'CSS', 'JavaScript'],
+      frameworks: ['PyTorch', 'torchvision', 'OpenCV'],
+      models: ['V3 Robust EfficientNet-B0', 'SBI EfficientNet-B4', 'Grad-CAM'],
+      vision: ['RetinaFace'],
+      video: [bilingual('Adaptif 6→12 kare analizi', 'Adaptive 6→12 frame analysis')],
+    },
+    gallery: [
+      { file: 'deepfake-studio/studio-home.webp', caption: bilingual('Deepfake Analiz Studio ana ekranı', 'Deepfake Analysis Studio home screen') },
+      { file: 'deepfake-studio/photo-upload.webp', caption: bilingual('Yerel Studio’da NASA fotoğrafı yüklendi', 'NASA photo loaded in the local Studio') },
+      { file: 'deepfake-studio/photo-result.webp', caption: bilingual('Mac CPU üzerinde alınan V3 Robust fotoğraf sonucu', 'V3 Robust photo result from the Mac CPU run') },
+      { file: 'deepfake-studio/grad-cam.webp', caption: bilingual('Aynı fotoğraf için Studio’nun ürettiği Grad-CAM', 'Grad-CAM generated by Studio for the same photo') },
+      { file: 'deepfake-studio/video-selected.webp', caption: bilingual('Studio’da video seçimi ve önizleme', 'Video selection and preview in Studio') },
+      { file: 'deepfake-studio/video-processing.webp', caption: bilingual('Video analizi sırasında ilk 6 karenin işlenmesi', 'Processing the first six frames during video analysis') },
+      { file: 'deepfake-studio/video-frames.webp', caption: bilingual('Analiz ayrıntıları: işlenen ve geçerli yüz bulunan kareler', 'Analysis details: processed frames and frames with valid faces') },
+      { file: 'deepfake-studio/video-result.webp', caption: bilingual('Deneysel CPU çalıştırmasında alınan SBI video sonucu', 'SBI video result from the experimental CPU run') },
+    ],
   },
   {
     slug: 'fzt-ece-karakoc', year: 2026, name: bilingual('Fzt. Ece Karakoç', 'Fzt. Ece Karakoç'),
