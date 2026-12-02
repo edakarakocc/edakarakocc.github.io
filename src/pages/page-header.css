@@ -12,6 +12,17 @@
   letter-spacing: .06em;
   text-transform: uppercase;
 }
+.page-heading > .page-section-label {
+  text-transform: none;
+}
+.page-section-label > span {
+  color: var(--sub);
+}
+.page-section-label a:is(:hover, :focus-visible) {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .page-heading h1 {
   margin: 12px 0 0;
   font: 400 52px/1.1 var(--display);

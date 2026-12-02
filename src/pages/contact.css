@@ -1,45 +1,101 @@
-main:has(> .contact-page) { display: grid }
-.contact-page { display: grid; align-items: center }
+#main:has(> .contact-page), .contact-page { display: grid }
+.contact-page { align-items: center }
 .contact-inner {
-  width: min(90%, 1104px);
-  margin-inline: auto;
-  padding-block: clamp(40px, 6vw, 80px);
-}
-.contact-inner > .page-heading { text-align: center }
-.contact-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin: clamp(28px, 4vw, 48px) 0 0;
-  list-style: none;
-  padding: 0;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 88px);
+  width: min(90%, var(--portfolio-width, 1152px));
+  margin-inline: auto;
+  padding-block: clamp(40px, 6svh, 72px);
 }
-.contact-card {
+.contact-inner .page-heading p {
+  max-width: 46ch;
+  margin-top: 14px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.contact-channels { min-width: 0 }
+.contact-email {
+  display: grid;
+  justify-items: start;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--card-edge);
+  border-radius: var(--panel-radius, 16px);
+  background: color-mix(in srgb, var(--surface) 25%, var(--card));
+  box-shadow: var(--panel-shadow, 0 2px 8px color-mix(in srgb, var(--shadow) 6%, transparent));
+}
+.contact-email h2 {
   display: flex;
   align-items: center;
-  height: 100%;
-  gap: 16px;
-  padding: 24px;
+  gap: 9px;
+  color: var(--link);
+  font: 500 14px/1.5 Inter, system-ui, sans-serif;
+  letter-spacing: normal;
 }
-.contact-card[data-channel=email] { --tile-accent: var(--blue) }
-.contact-card[data-channel=github] { --tile-accent: var(--navy) }
-.contact-icon {
+.contact-address {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  margin-block: 12px 14px;
+  font: 400 clamp(20px, 2.6vw, 32px)/1.2 var(--display);
+  letter-spacing: -.025em;
+}
+.contact-address span { min-width: 0; overflow-wrap: anywhere }
+.contact-address svg { color: var(--link) }
+.contact-copy-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--accent);
+  text-align: start;
+  font-size: 13px;
+  font-weight: 500;
+}
+.contact-copy-status { margin-top: 8px; color: var(--sub); font-size: 13px }
+.contact-copy-status:empty { margin: 0 }
+.contact-profiles {
   display: grid;
-  place-items: center;
-  flex: 0 0 50px;
-  height: 50px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(16px, 3vw, 28px);
+  list-style: none;
+  padding: 0;
+  margin: clamp(10px, 1.4vw, 18px) 0 0;
 }
-.contact-copy { display: grid; min-width: 0; color: var(--sub); font-size: 14px; overflow-wrap: anywhere }
-.contact-copy strong { color: var(--text); font: 400 23px/1.3 var(--display) }
-.contact-action { display: inline-flex; align-items: center; gap: 4px; margin-top: 7px; color: var(--link); font-size: 13px; font-weight: 500 }
-.contact-card:focus-visible { outline-offset: 3px }
-@media (min-width: 741px) and (max-width: 1099px) {
-  .contact-card { flex-direction: column; align-items: flex-start; padding: 16px }
-  .contact-copy { font-size: 13px }
-  .contact-icon { width: 50px }
+.contact-profiles a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.contact-profiles a > svg { color: var(--link) }
+.contact-profiles strong, .contact-profiles a span span { display: block }
+.contact-profiles strong { font-weight: 500; font-size: 15px }
+.contact-profiles a span span { color: var(--sub); font-size: 13px; overflow-wrap: anywhere }
+.contact-copy-button:is(:hover, :focus-visible) { background: var(--surface); border-color: var(--interaction) }
+.contact-address:is(:hover, :focus-visible), .contact-profiles a:is(:hover, :focus-visible) strong {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-copy-button { transition: background-color var(--ui-duration, .18s) ease, border-color var(--ui-duration, .18s) ease }
+  .contact-profile-arrow { transition: transform var(--ui-duration, .18s) ease }
+  .contact-profiles a:is(:hover, :focus-visible) .contact-profile-arrow { transform: translate(2px, -2px) }
 }
 @media (max-width: 740px) {
-  .contact-inner { width: min(88%, 440px) }
-  .contact-cards { grid-template-columns: 1fr; gap: 12px }
-  .contact-card { padding: 18px; gap: 12px }
+  .contact-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    width: min(88%, 560px);
+  }
 }
