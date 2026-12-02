@@ -1,4 +1,4 @@
-import { categories, projects, projectMethods, projectPath, type Project } from '../data/projects'
+import { projects, projectCategories, projectMethods, projectPath, type Project } from '../data/projects'
 import type { Language } from '../i18n/copy'
 import { pageCopy } from '../i18n/pages'
 import { PageHeader } from './PageHeader'
@@ -13,13 +13,13 @@ function ProjectCard({ project, lang, eager }: { project: Project; lang: Languag
   const status = [project.status?.[lang], project.team && t.team].filter(Boolean).join(' · ')
 
   return <article className="fh-card">
-    <a className="fh-cover" href={path} aria-label={name}>
+    <a className={project.flushCover ? 'fh-cover fh-cover--flush' : 'fh-cover'} href={path} aria-label={name}>
       <ProjectImage key={cover} src={cover} alt="" fallback={name} eager={eager}/>
     </a>
     <div className="fh-card-body">
       <div>
         <h3><a href={path}>{name}</a></h3>
-        <p className="fh-category">{project.categories.map(category => categories[category][lang]).join(' · ')}</p>
+        <p className="fh-category">{projectCategories(project, lang)}</p>
       </div>
       <p>{project.summary[lang]}</p>
       <ul aria-label={t.technologies}>
