@@ -3,6 +3,15 @@
   margin-inline: auto;
   padding-block-start: clamp(32px, 4vw, 52px);
 }
+.page-shell {
+  width: min(calc(100% - 2 * var(--portfolio-gutter)), var(--portfolio-width));
+  margin-inline: auto;
+  padding-block-start: clamp(32px, 4vw, 52px);
+}
+.page-shell .page-heading p {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
 .page-heading > span {
   display: block;
   color: var(--accent);

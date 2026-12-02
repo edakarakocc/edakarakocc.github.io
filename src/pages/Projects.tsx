@@ -36,8 +36,8 @@ const years = [...new Set(projects.map(project => project.year))].sort((a, b) =>
 export function ProjectList({ lang }: { lang: Language }) {
   const t = pageCopy[lang]
   return <article className="fh-content project-archive">
-    <div className="listing-inner archive-inner">
-      <PageHeader label={t.archiveLabel} title={t.archiveTitle} description={t.archiveIntro}/>
+    <div className="page-shell archive-inner">
+      <PageHeader showProfileName label={t.archiveLabel} title={t.archiveTitle} description={t.archiveIntro}/>
       {years.map(year => <section className="archive-year" key={year} aria-labelledby={'year-' + year}>
         <h2 id={'year-' + year}>{year}</h2>
         <div className="fh-cards">

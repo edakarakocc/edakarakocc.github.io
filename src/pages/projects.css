@@ -13,16 +13,16 @@
   letter-spacing: normal;
 }
 .archive-year h2::after { content: ''; flex: 1; border-top: 1px solid var(--edge) }
-.project-archive .fh-card { min-height: 0 }
+.project-archive .fh-card { min-height: 0; box-shadow: var(--panel-shadow) }
 .archive-status { color: var(--sub); font-size: 12px }
 @media (hover: hover) {
   .project-archive .fh-card {
-    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    transition: transform var(--ui-duration) ease, border-color var(--ui-duration) ease, box-shadow var(--ui-duration) ease;
   }
   .project-archive .fh-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     border-color: var(--outline);
-    box-shadow: 0 5px 16px color-mix(in srgb, var(--text) 8%, transparent);
+    box-shadow: var(--panel-shadow-hover);
   }
 }
 @media (min-width: 641px) and (max-width: 1024px) {
@@ -33,5 +33,5 @@
 }
 /* The title link also covers the card's non-interactive space. */
 .project-archive .fh-card {position:relative}
-.project-archive .fh-card h3 a::after {content:'';position:absolute;inset:0;border-radius:16px}
+.project-archive .fh-card h3 a::after {content:'';position:absolute;inset:0;border-radius:var(--panel-radius)}
 .project-archive .fh-cover, .project-archive .fh-detail {position:relative;z-index:1}

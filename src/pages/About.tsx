@@ -10,8 +10,8 @@ type LangProps = {lang: Language}
 
 function AboutIntro({lang}: LangProps) {
   const t = aboutCopy[lang]
-  return <section className="ab-intro ab-width" aria-labelledby="ab-heading">
-    <PageHeader label={t.about} title={t.headline} description={t.intro} titleId="ab-heading"/>
+  return <section className="ab-intro page-shell" aria-labelledby="ab-heading">
+    <PageHeader showProfileName label={t.about} title={t.headline} description={t.intro} titleId="ab-heading"/>
     <section className="ab-profile-card" aria-labelledby="ab-profile-title">
       <h2 id="ab-profile-title">{t.educationAndLanguages}</h2>
       <dl className="ab-grade">

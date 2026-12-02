@@ -33,10 +33,21 @@
   --shadow: var(--navy);
   --scrim: var(--midnight);
 
+  --portfolio-width: 1152px;
+  --portfolio-gutter: 5%;
+  --panel-radius: 16px;
+  --panel-shadow: 0 2px 8px color-mix(in srgb, var(--shadow) 6%, transparent);
+  --panel-shadow-hover: 0 5px 16px color-mix(in srgb, var(--shadow) 12%, transparent);
+  --ui-duration: .18s;
+
   --page: var(--paper);
   --text: var(--ink);
   --sub: var(--muted);
   --edge: var(--rule);
+}
+
+@media (max-width: 640px) {
+  :root { --portfolio-gutter: 6% }
 }
 
 :root[data-theme=dark] {

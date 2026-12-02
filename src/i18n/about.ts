@@ -1,6 +1,6 @@
 export const aboutCopy = {
   tr: {
-    about: 'Hakkımda', headline: 'Biraz daha yakından tanıyın..',
+    about: 'Hakkımda', headline: 'Hakkımda',
     intro: [
       'Yeni teknolojileri öğrenmeyi, nasıl çalıştıklarını keşfetmeyi ve öğrendiklerimi gerçek projelere dönüştürmeyi seviyorum.',
       'Bilgisayar mühendisliği eğitimim boyunca mobil ve web geliştirme, veri bilimi, makine öğrenmesi ve siber güvenlik alanlarında kendimi geliştirdim. Özellikle araştırmayı, problem çözmeyi ve farklı teknolojileri bir araya getirmeyi gerektiren projeler ilgimi çekiyor.',
