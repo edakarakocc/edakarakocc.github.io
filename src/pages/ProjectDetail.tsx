@@ -27,6 +27,7 @@ export function MissingPage({ lang, project }: { lang: Language; project: boolea
 export function ProjectDetail({ project, lang }: { project: Project; lang: Language }) {
   const t = pageCopy[lang]
   const name = project.name[lang]
+  const isArduino = project.slug === 'arduino-guvenlik'
   const dialog = useRef<HTMLDialogElement>(null)
   const opener = useRef<HTMLAnchorElement | null>(null)
   const galleryTrack = useRef<HTMLDivElement>(null)
@@ -122,7 +123,7 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
     </a>
   }
 
-  return <article className="fh-content detail detail--project"><div className="listing-inner">
+  return <article className={'fh-content detail detail--project' + (isArduino ? ' detail--arduino' : '')}><div className="listing-inner">
     <a href="/projeler/" className="project-back" aria-label={t.backToProjects}>
       <ArrowLeft size={20} aria-hidden="true"/>
     </a>
@@ -133,7 +134,7 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
         <dl className="detail-meta">
           <div><dt>{t.year}</dt><dd>{project.year}</dd></div>
           {project.status && <div><dt>{t.projectStatus}</dt><dd>{project.status[lang]}</dd></div>}
-          {project.team && <div><dt>{t.collaboration}</dt><dd>{t.teamBadge}</dd></div>}
+          {project.team && <div><dt>{t.collaboration}</dt><dd>{isArduino ? t.team : t.teamBadge}</dd></div>}
         </dl>
       </div>
       {highlights.length > 0 && <Tags label={t.technologies} items={highlights}/>}
@@ -156,10 +157,30 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
       {galleryDots()}
     </section>}
 
-    {(overview.length > 0 || project.purpose || project.contribution || repositoryUrl) && <section className="detail-section detail-overview">
+    {project.simulation && <section className="detail-section detail-simulation">
+      <h2>{project.simulation.title[lang]}</h2>
+      <div className="detail-prose detail-simulation-intro">
+        <p>{project.simulation.description[lang]}</p>
+      </div>
+      <a className="detail-action" href={project.simulation.url} target="_blank" rel="noreferrer">
+        {lang === 'tr' ? 'Wokwi’de aç' : 'Open in Wokwi'} <ArrowUpRight size={16} aria-hidden="true"/>
+      </a>
+      <iframe className="detail-simulation-frame" src={project.simulation.embedUrl}
+        title={project.simulation.title[lang]} loading="lazy"/>
+    </section>}
+
+    {(overview.length > 0 || project.operatingStates || project.purpose || project.contribution || repositoryUrl) && <section className="detail-section detail-overview">
       <h2>{t.approach}</h2>
       <div className="detail-prose">
         {overview.map(paragraph => <p key={paragraph.en}>{paragraph[lang]}</p>)}
+        {project.operatingStates && <>
+          <h3>{lang === 'tr' ? 'Güvenlik durumları' : 'Security states'}</h3>
+          <dl className="detail-modes">
+            {project.operatingStates.map(state => <div key={state.name.en}>
+              <dt>{state.name[lang]}</dt><dd>{state.description[lang]}</dd>
+            </div>)}
+          </dl>
+        </>}
         {project.purpose && <><h3>{t.purpose}</h3><p>{project.purpose[lang]}</p></>}
         {project.contribution && <><h3>{t.contribution}</h3><p>{project.contribution[lang]}</p></>}
         {repositoryUrl && <div className="detail-actions">

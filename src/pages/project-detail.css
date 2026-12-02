@@ -80,6 +80,30 @@
   .detail-overview {grid-template-columns:minmax(0,1fr) minmax(0,2.7fr)}
 }
 .detail-section.detail-gallery-carousel {display:block}
+.detail-section.detail-simulation {
+  grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  column-gap:24px;row-gap:16px;
+}
+.detail-simulation-intro {grid-column:1 / -1;max-width:1000px}
+.detail-simulation-intro p {margin:0}
+.detail-simulation .detail-action {grid-column:2;grid-row:1;justify-self:end}
+.detail-simulation-frame {
+  display:block;grid-column:1 / -1;width:100%;height:clamp(470px,72vh,740px);
+  border:1px solid var(--edge);border-radius:12px;background:var(--surface);
+}
+.detail-modes {margin:12px 0 0}
+.detail-modes > div {padding-block:12px;border-top:1px solid var(--edge)}
+.detail-modes dt {font-weight:600;margin-bottom:4px}
+.detail-modes dd {margin:0;color:var(--sub);line-height:1.65}
+.detail--arduino .detail-stack {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,44px);
+}
+.detail--arduino .detail-stack > div {display:block;padding:0;border:0}
+.detail--arduino .detail-stack dt {font-weight:600;margin-bottom:10px}
+@media (max-width:640px) {
+  .detail-section.detail-simulation, .detail--arduino .detail-stack {grid-template-columns:minmax(0,1fr)}
+  .detail-simulation .detail-action {grid-column:1;grid-row:auto;justify-self:start}
+}
 .detail-gallery-carousel, .project-lightbox {
   --gallery-arrow-size:44px;
   --gallery-column-gap:clamp(4px, 1vw, 14px);

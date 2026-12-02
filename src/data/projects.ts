@@ -18,6 +18,7 @@ const stackLabels = {
   models: bilingual('Modeller ve yöntemler', 'Models and methods'),
   datasets: bilingual('Veri kümeleri', 'Datasets'),
   hardware: bilingual('Donanım', 'Hardware'),
+  software: bilingual('Yazılım ve görüntü işleme', 'Software and computer vision'),
   modelling: bilingual('Modelleme', 'Modelling'),
   concepts: bilingual('Tasarım kapsamı', 'Design scope'),
   vision: bilingual('Görüntü işleme ve yüz tespiti', 'Computer vision and face detection'),
@@ -33,6 +34,7 @@ export type Project = {
   detailSummary?: Localized
   detail?: Localized
   overview?: Localized[]
+  operatingStates?: { name: Localized; description: Localized }[]
   features?: Localized[]
   featureGroups?: { title: Localized; items: Localized[] }[]
   evaluation?: { notes: Localized[]; source: string }
@@ -52,6 +54,7 @@ export type Project = {
   repositoryUrl?: string
   videoUrl?: string
   demoUrl?: string
+  simulation?: { title: Localized; description: Localized; url: string; embedUrl: string }
 }
 // Within each year, entries follow the supplied chronology, with ongoing work first.
 export const projects: Project[] = [
@@ -321,13 +324,66 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'arduino-guvenlik', year: 2026, name: bilingual('Arduino Mega ile Akıllı Güvenlik Sistemi', 'Smart Security System with Arduino Mega'),
-    purpose: bilingual('Sensör ve kamera verileriyle yaklaşan kişiyi algılayıp parola kontrolünü bir mikrodenetleyici üzerinde uygulamak.', 'Use sensor and camera input to detect an approaching person and check access credentials on a microcontroller.'),
+    slug: 'arduino-guvenlik', year: 2026, team: true,
+    name: bilingual('Arduino Mega Tabanlı Akıllı Güvenlik Sistemi', 'Arduino Mega-Based Smart Security System'),
     cover: bilingual('covers/optimized/arduino-guvenlik-tr.webp', 'covers/optimized/arduino-guvenlik-en.webp'),
     flushCover: true,
-    summary: bilingual('Sensör ve parola kontrolüyle erişim izleme.', 'Monitoring access with a distance sensor and password checks.'),
-    detail: bilingual('Arduino Mega tabanlı çalışmada mesafe sensörüyle yaklaşma durumu değerlendirilir. Keypad üzerinden parola kontrolü yapılır. Sistem LCD, buzzer, motor ve bilgisayar kamerasını içerir.', 'This Arduino Mega project uses a distance sensor to evaluate an approaching visitor and a keypad to check a password. It incorporates an LCD, buzzer, motor and computer camera.'),
-    categories: ['embedded'], stack: { hardware: ['Arduino Mega'], languages: ['C++', 'Python'], frameworks: ['OpenCV'] },
+    summary: bilingual(
+      'Kamera tabanlı kişi tespiti ve Arduino Mega ile fiziksel erişim kontrolü.',
+      'Camera-based person detection and physical access control with Arduino Mega.',
+    ),
+    overview: [
+      bilingual(
+        'Proje, bilgisayarın kamerasıyla kişi tespiti ve yüz tanımayı Arduino Mega 2560 üzerindeki fiziksel erişim kontrolüyle birleştirir. Kartın sınırlı RAM’i nedeniyle OpenCV kamera karelerini bilgisayarda okur, YOLOv8n kişileri tespit eder ve yüz tanıma katmanı algılanan yüzleri yetkili kayıtlarla karşılaştırır.',
+        'The project combines person detection and face recognition from the computer’s webcam with physical access control on an Arduino Mega 2560. The board has limited RAM, so OpenCV captures frames on the computer, YOLOv8n detects people, and the face recognition layer compares detected faces with enrolled records.',
+      ),
+      bilingual(
+        'Python tespit sonuçlarını seri bağlantıyla Arduino’ya iletir. Arduino bu bilgileri HC-SR04 mesafe ölçümüyle birleştirerek üç güvenlik durumundan birini seçer ve mesafe ile durum değişikliklerini bilgisayara geri gönderir. LED’leri, buzzer’ı, step motoru ve LCD’yi sürer, keypad girişini okur.',
+        'Python sends detection results to the Arduino over a serial link. The Arduino combines them with HC-SR04 distance readings to select one of three security states and reports distance and state changes back to the computer. It drives the LEDs, buzzer, stepper motor and LCD, and reads keypad input.',
+      ),
+    ],
+    operatingStates: [
+      {
+        name: bilingual('Güvenli Mod', 'Safe Mode'),
+        description: bilingual('Yeşil LED yanar ve buzzer sessiz kalır. Sistem izlemeyi sürdürür. Yetkili bir yüz algılandığında yeni uyarı tetiklenmez.', 'The green LED lights up and the buzzer stays silent. Monitoring continues. An authorized face suppresses new warnings.'),
+      },
+      {
+        name: bilingual('Uyarı Modu', 'Warning Mode'),
+        description: bilingual('Yetki doğrulanmadan art arda kişi tespiti yapıldığında sarı LED yanar ve LCD uyarı gösterir. Mesafe ölçümü devam eder.', 'Consecutive person detections without authorization light the yellow LED and display a warning on the LCD. Distance monitoring continues.'),
+      },
+      {
+        name: bilingual('Alarm Modu', 'Alarm Mode'),
+        description: bilingual('Kişi tespiti sürerken kritik yakınlık veya Python’dan gelen alarm talebi, kırmızı LED’i ve buzzer’ı etkinleştirir. Step motor kilit konumuna geçer ve LCD PIN ister.', 'With sustained person detection, critical proximity or an alarm request from Python activates the red LED and buzzer. The stepper moves to the locked position, and the LCD prompts for a PIN.'),
+      },
+    ],
+    features: [
+      bilingual('Kamera okuma ve YOLO çıkarımı ayrı iş parçacıklarında yürütülür. Arduino’daki Timer1 kesmesi buzzer’ı ana döngüden bağımsız sürer.', 'Camera capture and YOLO inference run in separate threads. A Timer1 interrupt on the Arduino drives the buzzer independently of the main loop.'),
+      bilingual('Doğru PIN alarmı kapatır ve motoru başlangıç konumuna getirir. Üç hatalı giriş, PIN girişini geçici olarak kilitler. Kullanıcı EEPROM’a yazılan olay kayıtlarını keypad üzerinden okuyabilir.', 'A correct PIN disarms the alarm and returns the motor to its starting position. Three incorrect entries temporarily lock PIN input. The user can review event logs stored in EEPROM from the keypad.'),
+      bilingual('C tuşuyla açılan gece ayarı, yakınlık eşiklerini ve risk değerlendirmesini daha hassas hâle getirir. Mavi LED ayarın açık olduğunu gösterir.', 'The C key toggles the night setting, which increases the sensitivity of distance thresholds and risk scoring. The blue LED indicates that the setting is on.'),
+    ],
+    simulation: {
+      title: bilingual('Etkileşimli Devre Simülasyonu', 'Interactive Circuit Simulation'),
+      description: bilingual(
+        'Wokwi’de simülasyonu başlatıp sanal mesafe sensörünü ve tuş takımını deneyebilirsin. Mesafe tehlike bölgesinde (Danger Zone), yani 20 cm veya altında 5 saniye kalırsa buzzer çalar ve LCD’de ALARM MODE görünür. Alarmı susturmak için tuş takımına simülasyonun demo şifresi olan 1982’yi gir. Wokwi prototipi servo motor kullanır. Son uygulamada step motor bulunur ve kamera analizi bilgisayarda çalışır.',
+        'Start the simulation in Wokwi to try the virtual distance sensor and keypad. If the distance stays in the danger zone at 20 cm or less for 5 seconds, the buzzer sounds and the LCD shows ALARM MODE. Enter the simulation’s demo password, 1982, on the keypad to silence the alarm. The Wokwi prototype uses a servo. The final application uses a stepper motor and runs camera analysis on the computer.',
+      ),
+      url: 'https://wokwi.com/projects/466094045583355905',
+      embedUrl: 'https://wokwi.com/projects/466094045583355905/embed',
+    },
+    categories: ['embedded'],
+    highlights: ['Arduino Mega 2560', 'C++', 'Python', 'OpenCV', 'YOLOv8n'],
+    stack: {
+      hardware: [
+        'Arduino Mega 2560', 'HC-SR04', '16×2 I2C LCD', '4×4 Keypad',
+        bilingual('Step motor', 'Stepper motor'),
+        'Buzzer', bilingual('LED’ler', 'LEDs'),
+        bilingual('Bilgisayar kamerası', 'Computer webcam'),
+      ],
+      software: [
+        'C++', 'Python', 'OpenCV', 'Ultralytics YOLOv8n', 'PyTorch', 'face_recognition', 'dlib', 'pySerial',
+        'LiquidCrystal_I2C', 'Keypad', 'Stepper', 'Arduino IDE', 'Wokwi',
+      ],
+    },
   },
   {
     gallery: [{ file: 'evidence/akilli-kampus.webp', caption: bilingual('Yerel web uygulamasının örnek kampüs verileriyle açılış görünümü.', 'The local web application at startup with its sample campus records.') }],
