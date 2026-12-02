@@ -34,6 +34,7 @@ export type Project = {
   detail?: Localized
   overview?: Localized[]
   features?: Localized[]
+  featureGroups?: { title: Localized; items: Localized[] }[]
   evaluation?: { notes: Localized[]; source: string }
   highlights?: string[]
   categories: Category[]
@@ -250,13 +251,74 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'fzt-ece-karakoc', year: 2026, name: bilingual('Fzt. Ece Karakoç', 'Fzt. Ece Karakoç'),
-    purpose: bilingual('Fizyoterapi sürecinin takibi için fizyoterapist ve hastaya ortak bir mobil araç sunmak.', 'Give the physiotherapist and patient a shared mobile tool for tracking care.'),
+    slug: 'fzt-ece-karakoc', year: 2026,
+    name: bilingual('Fzt. Ece Karakoç – Fizyoterapi Yönetim Sistemi', 'Fzt. Ece Karakoç – Physiotherapy Management System'),
+    status: bilingual('Tamamlandı · Yayınlanmadı', 'Completed · Unreleased'),
+    purpose: bilingual('Tek bir klinikte hasta, randevu ve ev egzersizi takibini aynı mobil uygulamada toplamak.', 'Bring patient, appointment and home exercise management together in one mobile app for a single clinic.'),
     cover: bilingual('covers/optimized/fzt-ece-karakoc-tr.webp', 'covers/optimized/fzt-ece-karakoc-en.webp'),
     flushCover: true,
-    summary: bilingual('Fizyoterapist ve hastaları için mobil fizyoterapi takip uygulaması.', 'A mobile application for a physiotherapist and her patients.'),
-    detail: bilingual('Bu uygulamayı fizyoterapist ve hastalarının süreçlerini yönetmek için geliştirdim. Mobil arayüzde React Native, Expo ve TypeScript kullandım. Veri katmanında Supabase ile çalıştım.', 'I developed this application to help a physiotherapist and her patients manage their care workflow. I used React Native, Expo and TypeScript for the mobile interface and Supabase for the data layer.'),
-    categories: ['web'], stack: { frameworks: ['React Native', 'Expo'], languages: ['TypeScript'], backend: ['Supabase'] },
+    summary: bilingual(
+      'Hasta kayıtları, randevular ve egzersiz programları için mobil fizyoterapi yönetimi.',
+      'Mobile physiotherapy management for patient records, appointments and exercise programs.',
+    ),
+    overview: [
+      bilingual(
+        'Bu uygulamayı fizyoterapistin hasta kayıtlarını ve seansları yönetmesini, hastanın da kendi randevularını ve kendisine atanan egzersizleri takip etmesini kolaylaştırmak için geliştirdim.',
+        'I built this application to help the physiotherapist manage patient records and sessions, and to help patients track their own appointments and prescribed exercises.',
+      ),
+      bilingual(
+        'Geliştirme süreci tamamlanan proje, veritabanı altyapısına ilişkin sorunlar ve yasal yükümlülükler nedeniyle kullanıma açılmamıştır.',
+        'Development is complete. The application was not released because of database infrastructure issues and legal obligations.',
+      ),
+      bilingual(
+        'Mobil istemci React Native ve Expo ile geliştirildi. Expo Router, giriş sonrası fizyoterapist ve hasta için ayrı sekmeler açıyor. Express API e-posta ve şifreyle girişte bir JWT oturumu oluşturuyor. API, rolü ve ilgili hasta veya fizyoterapist kaydını kullanarak randevu ve programları filtreliyor. Prisma, ilişkisel verileri PostgreSQL’de saklıyor.',
+        'The mobile client is built with React Native and Expo. Expo Router opens separate therapist and patient tabs after sign-in. The Express API creates a JWT session for email and password sign-in. It scopes appointments and programs to the user’s role and linked patient or therapist record. Prisma stores relational data in PostgreSQL.',
+      ),
+      bilingual(
+        'Galerideki giriş, fizyoterapist ve hasta ekranları iOS simülatöründe, kurgusal kullanıcılar ve örnek klinik kayıtlarıyla kaydedildi.',
+        'The sign-in, therapist and patient screens were captured in the iOS simulator using fictional users and sample clinic records.',
+      ),
+    ],
+    featureGroups: [
+      {
+        title: bilingual('Fizyoterapist', 'Therapist'),
+        items: [
+          bilingual('Ana panelden hasta ve randevu özetlerine ulaşır, hasta listesini ve hasta profilini inceler.', 'Reviews patient and appointment summaries, and opens the patient list and individual profiles.'),
+          bilingual('Takvimden randevuları takip eder ve hastaya egzersiz programı atar.', 'Tracks appointments in the calendar and assigns exercise programs to patients.'),
+          bilingual('Aylık gelir, gider ve işlem kayıtlarını finans ekranından izler.', 'Reviews monthly income, expenses and transaction records in the finance view.'),
+        ],
+      },
+      {
+        title: bilingual('Hasta', 'Patient'),
+        items: [
+          bilingual('Yaklaşan randevularını ana ekrandan takip eder, yeni randevu veya değişiklik talebi oluşturabilir.', 'Tracks upcoming appointments from the home screen and can request a new appointment or a change.'),
+          bilingual('Atanan programı, günlük egzersizleri ve set/tekrar sayılarını görür. Tamamladığı egzersizleri işaretleyebilir.', 'Views the assigned program, daily exercises, and set and repetition counts. Can mark exercises as completed.'),
+          bilingual('Profilde hesap ve kişisel bilgilerini görüntüler.', 'Reviews account and personal information in the profile.'),
+        ],
+      },
+    ],
+    categories: ['web'],
+    highlights: ['React Native', 'Expo', 'TypeScript', 'Express', 'PostgreSQL'],
+    stack: {
+      languages: ['TypeScript'],
+      interface: ['React Native', 'Expo', 'Expo Router'],
+      frameworks: ['Zustand', 'TanStack Query', 'Axios'],
+      backend: ['Express', 'Prisma', 'PostgreSQL', 'JWT'],
+    },
+    gallery: [
+      { file: 'fzt-ece-app/login.webp', caption: bilingual('Giriş ve marka alanı', 'Sign-in and branding') },
+      { file: 'fzt-ece-app/therapist-dashboard.webp', caption: bilingual('Fizyoterapist · Ana panel', 'Therapist · Dashboard') },
+      { file: 'fzt-ece-app/therapist-patients.webp', caption: bilingual('Fizyoterapist · Hasta listesi', 'Therapist · Patient list') },
+      { file: 'fzt-ece-app/therapist-patient-detail.webp', caption: bilingual('Fizyoterapist · Hasta detayı', 'Therapist · Patient details') },
+      { file: 'fzt-ece-app/therapist-calendar.webp', caption: bilingual('Fizyoterapist · Randevu takvimi', 'Therapist · Appointment calendar') },
+      { file: 'fzt-ece-app/therapist-programs.webp', caption: bilingual('Fizyoterapist · Egzersiz programı detayı', 'Therapist · Exercise program details') },
+      { file: 'fzt-ece-app/therapist-finance.webp', caption: bilingual('Fizyoterapist · Finans özeti', 'Therapist · Finance overview') },
+      { file: 'fzt-ece-app/patient-dashboard.webp', caption: bilingual('Hasta · Ana ekran', 'Patient · Home screen') },
+      { file: 'fzt-ece-app/patient-appointments.webp', caption: bilingual('Hasta · Randevular', 'Patient · Appointments') },
+      { file: 'fzt-ece-app/patient-appointment-request.webp', caption: bilingual('Hasta · Randevu talebi', 'Patient · Appointment request') },
+      { file: 'fzt-ece-app/patient-exercise-progress.webp', caption: bilingual('Hasta · Egzersiz listesi ve tamamlama', 'Patient · Exercise list and completion') },
+      { file: 'fzt-ece-app/patient-profile.webp', caption: bilingual('Hasta · Profil ve ayarlar', 'Patient · Profile and settings') },
+    ],
   },
   {
     slug: 'arduino-guvenlik', year: 2026, name: bilingual('Arduino Mega ile Akıllı Güvenlik Sistemi', 'Smart Security System with Arduino Mega'),

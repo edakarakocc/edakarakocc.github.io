@@ -175,6 +175,17 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
         {project.features?.map(feature => <li key={feature.en}>{feature[lang]}</li>)}
       </ul>
     </section>}
+    {project.featureGroups && <section className="detail-section">
+      <h2>{t.features}</h2>
+      <div className="detail-prose">
+        {project.featureGroups.map(group => <div key={group.title.en}>
+          <h3>{group.title[lang]}</h3>
+          <ul className="detail-features">
+            {group.items.map(item => <li key={item.en}>{item[lang]}</li>)}
+          </ul>
+        </div>)}
+      </div>
+    </section>}
     {project.evaluation && <section className="detail-section detail-overview">
       <h2>{lang === 'tr' ? 'Deneysel sonuçlar' : 'Experimental results'}</h2>
       <div className="detail-prose">
