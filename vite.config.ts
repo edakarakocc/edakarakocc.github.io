@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import { sectionIds, copy } from './src/i18n/copy'
 import { skillsCopy } from './src/i18n/skills'
 import { projects, projectPath } from './src/data/projects'
+import { profile } from './src/data/profile'
 
 // Emit a directory index for every public URL so plain static hosting supports deep links.
 export default defineConfig({
@@ -27,7 +28,7 @@ export default defineConfig({
         this.emitFile({
           type: 'asset',
           fileName: page.path.slice(1) + 'index.html',
-          source: template.replace('<title>Eda Karakoç | Kişisel Portfolyo</title>', '<title>' + title + ' | Eda Karakoç</title>')
+          source: template.replace('<title>' + profile.siteTitle + '</title>', '<title>' + title + ' | ' + profile.name + '</title>')
             .replace('href="https://edakarakocc.github.io/"', 'href="https://edakarakocc.github.io' + page.path + '"'),
         })
       }

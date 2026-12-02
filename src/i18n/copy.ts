@@ -5,7 +5,7 @@ export type Language = 'tr' | 'en'
 export const copy = {
   tr: {
     nav: ['Ana Sayfa', 'Projeler', 'Deneyim', 'Eğitim', 'Sertifikalar', 'Özgeçmiş'],
-    title: 'Eda Karakoç | Kişisel Portfolyo', location: 'İzmir, Türkiye',
+    location: 'İzmir, Türkiye',
     role: 'Bilgisayar Mühendisliği Öğrencisi',
     bio: 'İzmir Bakırçay Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisiyim. Mobil ve web geliştirme, veri bilimi, makine öğrenmesi ve siber güvenlik alanlarında çalışmalar yürütüyorum.',
     projects: 'Projelerimi İncele', cv: 'Özgeçmişimi Görüntüle', email: 'E-posta',
@@ -21,7 +21,7 @@ export const copy = {
   },
   en: {
     nav: ['Home', 'Projects', 'Experience', 'Education', 'Certificates', 'Résumé'],
-    title: 'Eda Karakoç | Personal Portfolio', location: 'Izmir, Türkiye',
+    location: 'Izmir, Türkiye',
     role: 'Computer Engineering Student',
     bio: 'I’m a fourth-year computer engineering student at İzmir Bakırçay University. My work spans mobile and web development, data science, machine learning, and cybersecurity.',
     projects: 'Explore my projects', cv: 'View my résumé', email: 'Email',

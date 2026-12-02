@@ -40,7 +40,7 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = lang
     const pageTitle = missing ? (active === 'projeler' ? pageCopy[lang].missing : pageCopy[lang].missingPage) : active === 'hakkimda' ? homeNav[1] : active === 'beceriler' ? skillsCopy[lang].title : active === 'iletisim' ? t.contact : project?.name[lang] ?? t.nav[sectionIds.indexOf(active)]
-    document.title = !missing && active === 'ana-sayfa' ? t.title : pageTitle + ' | ' + profile.name
+    document.title = !missing && active === 'ana-sayfa' ? profile.siteTitle : pageTitle + ' | ' + profile.name
     const description = active === 'beceriler' ? skillsCopy[lang].intro : active === 'iletisim' ? t.contactIntro : project?.summary[lang] ?? (active === 'ana-sayfa' ? t.bio : document.title)
     document.querySelector('meta[name="description"]')?.setAttribute('content', description)
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://edakarakocc.github.io' + path)
