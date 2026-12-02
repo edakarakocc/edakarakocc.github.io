@@ -175,7 +175,7 @@ export const projects: Project[] = [
   {
     team: true,
     purpose: bilingual('Fotoğraf ve videolardaki yüz manipülasyonlarını incelemek ve model kararlarını yorumlamak.', 'Study facial manipulation in photos and videos and interpret model decisions.'),
-    slug: 'deepfake-detection', year: 2026, name: bilingual('Deepfake Detection', 'Deepfake Detection'),
+    slug: 'deepfake-detection', year: 2026, name: bilingual('Deepfake Görüntü ve Video Tespiti', 'Deepfake Image and Video Detection'),
     cover: bilingual('covers/optimized/deepfake-detection-tr.webp', 'covers/optimized/deepfake-detection-en.webp'),
     flushCover: true,
     summary: bilingual('Görüntü ve videolarda yüz manipülasyonu tespiti.', 'Detecting facial manipulation in images and videos.'),
