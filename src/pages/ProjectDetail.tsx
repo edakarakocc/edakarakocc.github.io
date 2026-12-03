@@ -5,6 +5,7 @@ import { profile } from '../data/profile'
 import type { Language } from '../i18n/copy'
 import { pageCopy } from '../i18n/pages'
 import { BertCrfResearch } from './BertCrfResearch'
+import { DatabaseDesignDetails } from './DatabaseDesignDetails'
 import { HvacSimulationDetails } from './HvacSimulationDetails'
 import { MovieRecommendationDetails } from './MovieRecommendationDetails'
 import { PageHeader } from './PageHeader'
@@ -32,6 +33,7 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
   const name = project.name[lang]
   const isArduino = project.slug === 'arduino-guvenlik'
   const isHvac = project.slug === 'hvac'
+  const isDatabaseDesign = project.slug === 'veritabani-tasarimi'
   const dialog = useRef<HTMLDialogElement>(null)
   const opener = useRef<HTMLAnchorElement | null>(null)
   const galleryTrack = useRef<HTMLDivElement>(null)
@@ -144,7 +146,7 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
       {highlights.length > 0 && <Tags label={t.technologies} items={highlights}/>}
     </div>
 
-    {hasCarousel && <section className="detail-section detail-gallery-carousel" aria-label={t.gallery}>
+    {hasCarousel && !isDatabaseDesign && <section className="detail-section detail-gallery-carousel" aria-label={t.gallery}>
       {isHvac && <h2 className="hvac-gallery-heading">{lang === 'tr' ? 'Çalışan simülasyon' : 'Simulation in operation'}</h2>}
       <div className="gallery-media-row">
         {gallery.length > 1 && galleryArrow(-1, galleryId)}
@@ -226,6 +228,16 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
     {project.slug === 'bert-crf' && <BertCrfResearch lang={lang}/>}
     {isHvac && <HvacSimulationDetails lang={lang}/>}
     {project.slug === 'film-tavsiye' && <MovieRecommendationDetails lang={lang}/>}
+    {isDatabaseDesign && <DatabaseDesignDetails lang={lang} diagrams={gallery.map(image => <figure key={image.src}>
+      <figcaption>
+        <span>{image.caption}</span>
+        <a className="database-diagram-original" href={image.src} target="_blank" rel="noreferrer"
+          aria-label={(lang === 'tr' ? 'Tam boyutta aç' : 'Open at full size') + ' · ' + image.caption}>
+          {lang === 'tr' ? 'Tam boyutta aç' : 'Open at full size'} <ArrowUpRight size={14} aria-hidden="true"/>
+        </a>
+      </figcaption>
+      {imageLink(image)}
+    </figure>)}/>}
     {stack.length > 0 && <section className="detail-section">
       <h2>{t.stack}</h2>
       <dl className="detail-stack">{stack.map(group => <div key={group.label}>

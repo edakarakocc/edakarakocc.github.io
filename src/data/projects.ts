@@ -543,13 +543,40 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'veritabani-tasarimi', year: 2026, name: bilingual('Veritabanı Tasarımı Çalışması', 'Database Design Study'),
-    purpose: bilingual('Farklı ürün senaryolarında verinin nasıl ilişkilendirileceğini ve SQL ile nasıl sorgulanacağını incelemek.', 'Explore how to relate data and query it with SQL across different product scenarios.'),
+    slug: 'veritabani-tasarimi', year: 2026, name: bilingual('Bütünleşik Veritabanı Tasarımı', 'Integrated Database Design'),
+    team: true,
     cover: bilingual('covers/optimized/veritabani-tasarimi-tr.webp', 'covers/optimized/veritabani-tasarimi-en.webp'),
     flushCover: true,
     summary: bilingual('Sosyal medya, profesyonel ağ ve ödeme senaryolarında veri ilişkileri.', 'Data relationships in social networking, professional networking and payment scenarios.'),
-    detail: bilingual('Senaryolardaki varlıkları ve ilişkileri ER diyagramlarıyla modelledim. Bu modeller üzerinden ilişkisel veritabanı tasarımı ve SQL sorguları üzerine çalıştım.', 'I modelled the entities and relationships in each scenario using ER diagrams, then worked on relational schema design and SQL queries.'),
-    categories: ['design'], stack: { backend: ['SQL'], modelling: [bilingual('ER diyagramları', 'ER diagrams')] },
+    detailSummary: bilingual(
+      'Instagram ve LinkedIn profilleri ile ödeme, abonelik ve faturalandırma kayıtlarını ortak kullanıcı yapısında buluşturan ilişkisel veritabanı tasarımı.',
+      'A relational database design that connects Instagram and LinkedIn profiles, payments, subscriptions and invoices through a shared user model.',
+    ),
+    overview: [
+      bilingual(
+        'İzmir Bakırçay Üniversitesi Bilgisayar Mühendisliği Veritabanı dersi kapsamında iki kişilik bir ekip olarak geliştirdik. Amaç, sosyal profil, kariyer ve ödeme kayıtlarını ilişkilendirirken ortak hesap bilgilerini tek yerde tutmaktı.',
+        'We developed this project as a team of two for the Database course in Computer Engineering at İzmir Bakırçay University. The goal was to connect social profiles, career records and payments while keeping shared account details in one place.',
+      ),
+      bilingual(
+        'Kimlik ve hesap durumu için ortak USER varlığını kullandık. Modüller, profil bilgilerini ve ticari kayıtları kendi tablolarında tutarken ilgili kullanıcıya veya işverene yabancı anahtarlarla bağlanır. Böylece kullanıcı profilleri ve ilişkili abonelikler aynı şema üzerinden sorgulanabilir.',
+        'We used a shared USER entity for identity and account status. Each module stores its own profile or billing records and connects them to the relevant user or employer through foreign keys. The resulting schema supports querying profiles and associated subscriptions together.',
+      ),
+    ],
+    gallery: [
+      { file: 'evidence/veritabani-tasarimi/er.webp', caption: bilingual('Bütünleşik ER diyagramı', 'Integrated ER diagram') },
+      { file: 'evidence/veritabani-tasarimi/eer.webp', caption: bilingual('Rol bazlı EER diyagramı', 'Role-based EER diagram') },
+    ],
+    categories: ['design'],
+    highlights: ['PostgreSQL', 'SQL', 'ER / EER'],
+    stack: {
+      backend: ['PostgreSQL', 'SQL', 'PL/pgSQL'],
+      modelling: [
+        bilingual('ER ve EER modelleme', 'ER and EER modelling'),
+        bilingual('İlişkisel şema', 'Relational schema'),
+        bilingual('1NF, 2NF ve 3NF', '1NF, 2NF and 3NF'),
+        bilingual('İlişkisel cebir', 'Relational algebra'),
+      ],
+    },
   },
   {
     status: bilingual('Konsept ve tasarım', 'Concept and design'),

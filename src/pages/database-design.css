@@ -1,0 +1,155 @@
+.detail-section.database-section {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 2.6vw, 28px);
+}
+
+.database-section p {
+  margin: 0;
+  color: var(--sub);
+  line-height: 1.65;
+}
+
+.database-section h3 {
+  margin: 0 0 6px;
+  font: 400 clamp(18px, 1.8vw, 22px)/1.25 var(--display);
+}
+
+.database-architecture {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.database-identity {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 8px 18px;
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.database-identity code {
+  color: var(--accent);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.database-identity span,
+.database-architecture > svg {
+  color: var(--sub);
+  font-size: .875rem;
+}
+
+.database-columns,
+.database-diagrams,
+.database-model-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 28px);
+}
+
+.database-columns {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+}
+
+.database-columns > * {
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+}
+
+.database-entities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--accent);
+  font-size: .75rem;
+  overflow-wrap: anywhere;
+}
+
+.database-diagrams figure {
+  min-width: 0;
+}
+
+.database-diagrams figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.database-diagram-original {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  color: var(--link);
+  font-size: .875rem;
+  font-weight: 500;
+}
+
+.database-diagram-original:hover {
+  text-decoration: underline;
+}
+
+.database-forms {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.database-form-name,
+.database-section .database-form-example {
+  color: var(--accent);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.database-form-name {
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.database-section .database-form-example {
+  margin-top: 6px;
+}
+
+.database-sql {
+  margin: 0;
+}
+
+.database-sql > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 6px 20px;
+  padding-block: 13px;
+  border-bottom: 1px solid var(--edge);
+}
+
+.database-sql dt {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.database-sql dd {
+  margin: 0;
+  color: var(--sub);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .database-columns,
+  .database-diagrams,
+  .database-model-notes,
+  .database-sql > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
