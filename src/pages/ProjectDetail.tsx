@@ -4,6 +4,7 @@ import { projectCategories, projectStack, type Project } from '../data/projects'
 import { profile } from '../data/profile'
 import type { Language } from '../i18n/copy'
 import { pageCopy } from '../i18n/pages'
+import { BertCrfResearch } from './BertCrfResearch'
 import { PageHeader } from './PageHeader'
 import './project-detail.css'
 
@@ -218,6 +219,7 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
         </div>
       </div>
     </section>}
+    {project.slug === 'bert-crf' && <BertCrfResearch lang={lang}/>}
     {stack.length > 0 && <section className="detail-section">
       <h2>{t.stack}</h2>
       <dl className="detail-stack">{stack.map(group => <div key={group.label}>

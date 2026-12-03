@@ -442,14 +442,34 @@ export const projects: Project[] = [
     repository: 'AkilliKampusDuyuruSistemi',
   },
   {
-    purpose: bilingual('Bir CRF katmanı, BERT’in metindeki varlıkları etiketlemesini nasıl etkiler?', 'How does a CRF layer affect named entity labelling with BERT?'),
-    gallery: [{ file: 'evidence/bert-comparison.png', caption: bilingual('BERT ve BERT+CRF karşılaştırması. Proje deposundaki değerlendirme çıktısı.', 'BERT and BERT+CRF comparison from the project’s evaluation outputs.') }],
-    slug: 'bert-crf', year: 2026, name: bilingual('BERT + CRF ile Varlık Tanıma', 'Named Entity Recognition with BERT + CRF'),
+    slug: 'bert-crf', year: 2026, name: bilingual('BERT + CRF Tabanlı Varlık Tanıma', 'Named Entity Recognition with BERT + CRF'),
     cover: bilingual('covers/optimized/bert-crf-tr.webp', 'covers/optimized/bert-crf-en.webp'),
     flushCover: true,
     summary: bilingual('Metinlerde kişi, yer ve kurum adlarını tanıma.', 'Identifying people, places and organisations in text.'),
-    detail: bilingual('CoNLL-2003 veri kümesinde BERT ve BERT+CRF modellerini karşılaştırdım. CRF katmanının ardışık etiketler arasındaki ilişkiyi modellemesinin sonuçlarını kesinlik, duyarlılık ve F1 ölçütleriyle inceledim.', 'I compared BERT and BERT+CRF on the CoNLL-2003 dataset. I examined how modelling relationships between consecutive labels with a CRF layer affects precision, recall and F1.'),
-    categories: ['ai'], stack: { models: ['BERT', 'CRF'], datasets: ['CoNLL-2003'] }, repository: 'BERT-CRFNamedEntityRecognition',
+    detailSummary: bilingual(
+      'CoNLL-2003 üzerinde BERT ile BERT + CRF modellerini karşılaştıran bir varlık tanıma deneyi.',
+      'A named entity recognition experiment comparing BERT and BERT + CRF on CoNLL-2003.',
+    ),
+    overview: [
+      bilingual(
+        'CoNLL-2003 veri kümesindeki İngilizce haber metinlerinde kişi (PER), kurum (ORG), yer (LOC) ve diğer (MISC) varlıkları belirlemek için bir BERT taban modeli ve BERT + CRF hibriti geliştirdim. Kelime düzeyindeki BIO etiketlerini BERT’in alt sözcüklerine hizaladım. BIO biçiminde B bir varlığın başlangıcını, I devamını, O ise varlık dışındaki sözcükleri belirtir.',
+        'I developed a BERT baseline and a BERT + CRF hybrid to recognise people (PER), organisations (ORG), locations (LOC) and miscellaneous entities (MISC) in English CoNLL-2003 news text. I aligned word-level BIO labels with BERT subwords. B marks the beginning of an entity, I its continuation and O a word outside an entity.',
+      ),
+      bilingual(
+        'İki modeli de önceden eğitilmiş bert-base-cased ağırlıklarından başlatarak ayrı ayrı ince ayara aldım. Hibrit modelde BERT’in doğrusal etiket skorlarına bir CRF katmanı ekledim. Eğitim betikleri üç epoch, 8 örneklik batch ve 2 × 10⁻⁵ öğrenme oranı kullanıyor. Sonuçlar ayrı doğrulama ve test bölümlerinde varlık düzeyinde değerlendiriliyor.',
+        'I fine-tuned both models separately from pretrained bert-base-cased weights. In the hybrid, a CRF layer follows BERT’s linear label scores. The scripts specify three epochs, a batch size of eight and a learning rate of 2 × 10⁻⁵. Entity-level scores are reported on separate validation and test splits.',
+      ),
+    ],
+    categories: ['ai'],
+    highlights: ['BERT', 'CRF', 'CoNLL-2003'],
+    stack: {
+      languages: ['Python'],
+      models: ['bert-base-cased', 'CRF'],
+      frameworks: ['PyTorch', 'Hugging Face Transformers', 'seqeval'],
+      datasets: ['CoNLL-2003'],
+      tools: ['NumPy', 'scikit-learn', 'Matplotlib', 'seaborn', 'Safetensors'],
+    },
+    repository: 'BERT-CRFNamedEntityRecognition',
   },
   {
     team: true, status: bilingual('Simülasyon', 'Simulation'),

@@ -1,0 +1,328 @@
+.detail-section.bert-visual-section {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 32px);
+}
+
+.bert-visual-section h3,
+.bert-visual-section h4 {
+  margin: 0;
+  color: var(--text);
+}
+
+.bert-visual-section h3 {
+  font: 400 clamp(21px, 2.1vw, 28px)/1.2 var(--display);
+}
+
+.bert-architecture {
+  display: grid;
+  gap: 18px;
+  padding: clamp(14px, 3vw, 28px);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.bert-encoding,
+.bert-branches,
+.bert-splits,
+.bert-notes,
+.bert-loss-plots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2.5vw, 24px);
+}
+
+.bert-encoding {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bert-encoding li {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 12px 16px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.bert-encoding li:last-child::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: 19px;
+  border-left: 1px solid var(--edge);
+}
+
+.bert-encoding-arrow {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  display: grid;
+  place-items: center;
+  width: clamp(12px, 2.5vw, 24px);
+  color: var(--sub);
+  transform: translateY(-50%);
+}
+
+.bert-encoding-arrow svg:first-child {
+  display: none;
+}
+
+.bert-encoding li > span:last-child,
+.bert-branch p,
+.bert-architecture figcaption {
+  margin: 0;
+  color: var(--sub);
+  font-size: .875rem;
+  line-height: 1.55;
+}
+
+.bert-branches {
+  border-top: 1px solid var(--edge);
+}
+
+.bert-branch {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 6px;
+  color: var(--series);
+}
+
+.bert-branch > div {
+  width: 100%;
+  padding: 14px;
+  border-inline-start: 2px solid var(--series);
+  background: var(--card);
+  border-radius: 8px;
+}
+
+.bert-branch p {
+  margin-top: 6px;
+}
+
+.bert-baseline { --series: var(--sub) }
+.bert-hybrid { --series: var(--interaction) }
+
+.bert-results,
+.bert-training {
+  display: grid;
+  gap: clamp(20px, 3vw, 32px);
+}
+
+.bert-f1 {
+  display: grid;
+  gap: 18px;
+  padding: clamp(14px, 3vw, 28px);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.bert-splits {
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.bert-split {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-content: start;
+  gap: 10px clamp(12px, 2vw, 24px);
+  min-width: 0;
+}
+
+.bert-split-heading {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+}
+
+.bert-split-heading h4 {
+  font-size: 1rem;
+}
+
+.bert-delta {
+  color: var(--accent);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.bert-score {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-height: 30px;
+  font-size: .9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bert-score > span {
+  color: var(--sub);
+}
+
+.bert-score strong {
+  text-align: end;
+}
+
+.bert-track {
+  position: relative;
+  height: 24px;
+  box-shadow: inset -1px 0 var(--edge);
+  background:
+    linear-gradient(var(--edge), var(--edge)) center / 100% 1px no-repeat,
+    linear-gradient(to right, var(--edge) 1px, transparent 1px) left / calc(100% / 3) 100% repeat-x;
+}
+
+.bert-track > span {
+  position: absolute;
+  inset-block-start: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--series);
+  transform: translate(-50%, -50%);
+}
+
+.bert-axis {
+  position: relative;
+  grid-column: 2;
+  min-height: 1.5em;
+  color: var(--sub);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bert-axis span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.bert-metrics {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: clamp(.8125rem, 1.4vw, 1rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.bert-metrics caption {
+  padding-bottom: 12px;
+  text-align: start;
+  font: 400 clamp(21px, 2.1vw, 28px)/1.2 var(--display);
+}
+
+.bert-metrics th,
+.bert-metrics td {
+  padding: clamp(9px, 1.1vw, 14px) clamp(4px, 1.8vw, 20px);
+  border-bottom: 1px solid var(--edge);
+  text-align: center;
+}
+
+.bert-metrics thead th:first-child {
+  width: 34%;
+}
+
+.bert-metrics thead th:first-child,
+.bert-metrics tbody th {
+  text-align: start;
+}
+
+.bert-metrics .bert-table-group th {
+  background: var(--surface);
+  color: var(--accent);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.bert-metrics thead th {
+  color: var(--sub);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.bert-metrics td:last-child {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.bert-notes p,
+.bert-metric-results > p {
+  margin: 0;
+  color: var(--sub);
+  line-height: 1.65;
+}
+
+.bert-metric-results > p {
+  margin-top: 10px;
+  font-size: .875rem;
+}
+
+.bert-notes h4 {
+  margin-bottom: 6px;
+  font-size: 1rem;
+}
+
+.bert-training {
+  padding-top: clamp(16px, 2vw, 24px);
+  border-top: 1px solid var(--edge);
+}
+
+.bert-loss-plots figcaption {
+  padding-bottom: 8px;
+  font-weight: 600;
+}
+
+.bert-loss-plots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+}
+
+.bert-source {
+  justify-self: start;
+}
+
+@media (max-width: 720px) {
+  .bert-encoding,
+  .bert-splits,
+  .bert-notes,
+  .bert-loss-plots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bert-encoding-arrow {
+    top: auto;
+    bottom: 100%;
+    right: auto;
+    left: 50%;
+    width: 16px;
+    height: clamp(12px, 2.5vw, 24px);
+    transform: translateX(-50%);
+  }
+
+  .bert-encoding-arrow svg:first-child { display: block }
+  .bert-encoding-arrow svg:last-child { display: none }
+}
+
+@media (max-width: 400px) {
+  .bert-score {
+    font-size: .875rem;
+  }
+
+  .bert-metrics thead th:first-child {
+    width: 30%;
+  }
+}
