@@ -510,12 +510,37 @@ export const projects: Project[] = [
   },
   {
     slug: 'film-tavsiye', year: 2026, name: bilingual('Film Tavsiye Sistemi', 'Film Recommendation System'),
-    purpose: bilingual('Kullanıcıların daha önce verdikleri puanlardan hareketle ilgi duyabilecekleri filmleri önermek.', 'Recommend films users might enjoy based on their previous ratings.'),
+    team: true,
     cover: bilingual('covers/optimized/film-tavsiye-tr.webp', 'covers/optimized/film-tavsiye-en.webp'),
     flushCover: true,
     summary: bilingual('MovieLens 100K üzerinde film önerileri.', 'Movie recommendations using MovieLens 100K.'),
-    detail: bilingual('MovieLens 100K veri kümesindeki film değerlendirmelerini kullanarak bir öneri sistemi geliştirdim. Çalışmanın odağı, kullanıcı puanlarını film tavsiyelerine dönüştürmekti.', 'I built a recommendation system using movie ratings from MovieLens 100K. The project focused on turning user ratings into film suggestions.'),
-    categories: ['ai'], stack: { datasets: ['MovieLens 100K'] },
+    detailSummary: bilingual(
+      'MovieLens 100K üzerinde kullanıcı benzerliği, gizli faktörler ve film türleriyle puan tahmini yapan bir ekip projesi.',
+      'A team project that predicts MovieLens 100K ratings using user similarity, latent factors and film genres.',
+    ),
+    overview: [
+      bilingual(
+        'Film seçimini kişiselleştirmek için bir kullanıcının henüz puanlamadığı bir filme kaç puan verebileceğini tahmin ettik. Ekip olarak MovieLens 100K üzerinde üç ayrı yöntemi ve bunların ağırlıklı birleşimini aynı test kümesinde karşılaştırdık.',
+        'To personalise film selection, we estimated the rating a user might give to a film they had yet to rate. As a team, we compared three approaches and their weighted combination on the same MovieLens 100K test set.',
+      ),
+      bilingual(
+        'Python betiği puan dağılımını, film türlerini ve kullanıcı–film matrisinin seyrekliğini inceler. Çalıştırıldığında konsolda test metriklerini gösterir ve analiz grafiklerini dosyaya kaydeder.',
+        'The Python script explores rating distributions, film genres and the sparsity of the user–item matrix. It reports test metrics in the console and saves the analysis charts to files.',
+      ),
+    ],
+    categories: ['ai'],
+    highlights: ['Python', 'SVD', 'MovieLens 100K'],
+    stack: {
+      languages: ['Python'],
+      frameworks: ['pandas', 'NumPy', 'SciPy', 'scikit-learn', 'Matplotlib'],
+      datasets: ['MovieLens 100K'],
+      models: [
+        bilingual('Kullanıcı tabanlı iş birlikçi filtreleme', 'User-based collaborative filtering'),
+        bilingual('Kısmi SVD', 'Truncated SVD'),
+        bilingual('Tür tabanlı içerik filtresi', 'Genre-based content filtering'),
+        bilingual('Ağırlıklı hibrit model', 'Weighted hybrid model'),
+      ],
+    },
   },
   {
     slug: 'veritabani-tasarimi', year: 2026, name: bilingual('Veritabanı Tasarımı Çalışması', 'Database Design Study'),

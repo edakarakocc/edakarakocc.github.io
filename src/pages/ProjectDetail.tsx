@@ -6,6 +6,7 @@ import type { Language } from '../i18n/copy'
 import { pageCopy } from '../i18n/pages'
 import { BertCrfResearch } from './BertCrfResearch'
 import { HvacSimulationDetails } from './HvacSimulationDetails'
+import { MovieRecommendationDetails } from './MovieRecommendationDetails'
 import { PageHeader } from './PageHeader'
 import './project-detail.css'
 
@@ -224,6 +225,7 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
     </section>}
     {project.slug === 'bert-crf' && <BertCrfResearch lang={lang}/>}
     {isHvac && <HvacSimulationDetails lang={lang}/>}
+    {project.slug === 'film-tavsiye' && <MovieRecommendationDetails lang={lang}/>}
     {stack.length > 0 && <section className="detail-section">
       <h2>{t.stack}</h2>
       <dl className="detail-stack">{stack.map(group => <div key={group.label}>
