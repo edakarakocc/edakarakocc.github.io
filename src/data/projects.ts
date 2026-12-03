@@ -386,14 +386,60 @@ export const projects: Project[] = [
     },
   },
   {
-    gallery: [{ file: 'evidence/akilli-kampus.webp', caption: bilingual('Yerel web uygulamasının örnek kampüs verileriyle açılış görünümü.', 'The local web application at startup with its sample campus records.') }],
     slug: 'akilli-kampus', year: 2026, name: bilingual('Akıllı Kampüs Duyuru Sistemi', 'Smart Campus Announcement System'),
     purpose: bilingual('Kampüs duyurularının farklı kullanıcı gruplarına nasıl ulaştırılabileceğini örnek bir web uygulamasında göstermek.', 'Demonstrate how campus announcements can reach different user groups in a sample web application.'),
     cover: bilingual('covers/optimized/akilli-kampus-tr.webp', 'covers/optimized/akilli-kampus-en.webp'),
     flushCover: true,
+    gallery: [
+      { file: 'evidence/akilli-kampus/01-dashboard-dark.webp', caption: bilingual('Koyu temada ana ekran ve duyuru akışı', 'Dashboard and announcement feed in dark mode') },
+      { file: 'evidence/akilli-kampus/02-announcement-details.webp', caption: bilingual('Yayınlanan duyuruların tam metinleri ve filtreleri', 'Published announcements with full text and filters') },
+      { file: 'evidence/akilli-kampus/03-announcement-form.webp', caption: bilingual('Tür, öncelik ve hedef kitle seçimiyle duyuru oluşturma', 'Creating an announcement by choosing its type, priority and audience') },
+      { file: 'evidence/akilli-kampus/04-notification-panel.webp', caption: bilingual('Örnek alıcılar için simüle edilen bildirim kayıtları', 'Simulated notification records for sample recipients') },
+    ],
     summary: bilingual('Kampüs duyurularını ve bildirim akışlarını simüle eden web uygulaması.', 'A web application that simulates campus announcements and notification flows.'),
-    detail: bilingual('Duyuru ve bildirim akışını katmanlı bir mimaride modelledim. Tarayıcıda saklanan verilerle çalışan uygulamada Observer, Factory, Singleton ve Mediator desenleri kullanılıyor.', 'I modelled announcement and notification flows with a layered architecture. The application stores data in the browser and uses Observer, Factory, Singleton and Mediator patterns.'),
-    categories: ['web', 'design'], stack: { languages: ['HTML', 'CSS', 'JavaScript'] }, repository: 'AkilliKampusDuyuruSistemi',
+    detailSummary: bilingual(
+      'Kampüs duyurularının oluşturulmasını ve farklı kullanıcı gruplarına iletilmesini simüle eden akademik web prototipi.',
+      'An academic web prototype that simulates creating campus announcements and notifying different user groups.',
+    ),
+    overview: [
+      bilingual(
+        'Yazılım Mimarisi ve Tasarımı dersi kapsamında geliştirdiğimiz bu prototipte, tasarım desenlerini bir duyuru ve bildirim akışında uyguladık. Kod geliştirme, hata ayıklama ve mimari seçenekleri değerlendirme aşamalarında yapay zekâ destekli araçlardan yararlandık.',
+        'We built this prototype for the Software Architecture and Design course to apply design patterns to an announcement and notification workflow. We used AI-assisted tools to write code, debug and evaluate architectural alternatives.',
+      ),
+      bilingual(
+        'Sunum katmanı arayüzü yönetir, uygulama katmanı duyuru yayınlama ve bildirim akışını yürütür, alan katmanı kullanıcı, duyuru ve bildirim modellerini tanımlar. Altyapı katmanı kullanıcıları, duyuruları, bildirim geçmişini ve işlem kayıtlarını tarayıcının LocalStorage alanında saklar. E-posta, SMS ve mobil bildirimler yerel kayıtlar olarak simüle edilir.',
+        'The presentation layer manages the interface, the application layer handles publishing and notifications, and the domain layer defines users, announcements and notifications. The infrastructure layer stores users, announcements, notification history and logs in the browser’s LocalStorage. Email, SMS and push notifications are simulated as local records.',
+      ),
+      bilingual(
+        'Observer deseniyle duyuru yayınlayıcısı ilgili öğrenci ve öğretmen gözlemcilerini bilgilendirir. Gözlemciler kullanıcıların seçtiği kanallarda bildirim kaydı oluşturulmasını tetikler. Factory deseni, duyuru kategorilerine, kullanıcı rollerine ve bildirim kanallarına ait nesnelerin oluşturulmasını merkezileştirir.',
+        'With the Observer pattern, the announcement publisher notifies eligible student and teacher observers. The observers trigger notification records for each user’s chosen channels. Factories centralize the creation of objects for announcement categories, user roles and notification channels.',
+      ),
+      bilingual(
+        'Singleton deseni, bildirim merkezi, işlem günlüğü ve veri yöneticisi için uygulama başına tek örnek sağlar. Sunum katmanındaki DOMManager, Mediator yaklaşımıyla ekran geçişlerini ve arayüz bileşenlerinin olaylara verdiği tepkileri koordine eder.',
+        'The Singleton pattern gives the notification center, logger and storage manager one instance per application. In the presentation layer, DOMManager acts as a mediator by coordinating view changes and how UI components respond to events.',
+      ),
+    ],
+    features: [
+      bilingual('Sınav, yemekhane, seminer ve kütüphane duyuruları oluşturma, yayınlama ve silme.', 'Create, publish and delete exam, dining, seminar and library announcements.'),
+      bilingual('Duyuruları tam metin görüntüleme, başlık ve içerikte arama, kategori ve önceliğe göre filtreleme.', 'Read full announcements, search titles and content, and filter by category and priority.'),
+      bilingual('Öğrenci ve öğretmen kayıtlarını, hedef kitleleri ve bildirim kanalı tercihlerini yönetme.', 'Manage student and teacher records, target audiences and notification channel preferences.'),
+      bilingual('Simüle edilen bildirimleri alıcı veya içeriğe göre arama ve kanala göre filtreleme.', 'Search simulated notifications by recipient or content and filter by channel.'),
+      bilingual('Açık ve koyu tema arasında geçiş yapma ve tercihi tarayıcıda saklama.', 'Switch between light and dark themes and save the preference in the browser.'),
+    ],
+    categories: ['web', 'design'],
+    highlights: ['HTML', 'CSS', 'JavaScript'],
+    stack: {
+      interface: ['HTML', 'CSS', 'JavaScript'],
+      backend: ['LocalStorage'],
+      concepts: [
+        bilingual('Katmanlı mimari', 'Layered architecture'),
+        bilingual('Observer deseni', 'Observer pattern'),
+        bilingual('Factory deseni', 'Factory pattern'),
+        bilingual('Singleton deseni', 'Singleton pattern'),
+        bilingual('Mediator yaklaşımı', 'Mediator approach'),
+      ],
+    },
+    repository: 'AkilliKampusDuyuruSistemi',
   },
   {
     purpose: bilingual('Bir CRF katmanı, BERT’in metindeki varlıkları etiketlemesini nasıl etkiler?', 'How does a CRF layer affect named entity labelling with BERT?'),
