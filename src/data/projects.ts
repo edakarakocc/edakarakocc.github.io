@@ -580,13 +580,35 @@ export const projects: Project[] = [
   },
   {
     status: bilingual('Konsept ve tasarım', 'Concept and design'),
-    contribution: bilingual('Gereksinim dokümanını hazırladım, kullanım senaryolarını ve sistem mimarisini UML ile modelledim. Öğrenci arayüzlerini tasarladım.', 'I documented the requirements, modelled the use cases and system architecture in UML, and designed the student interfaces.'),
     slug: 'labverse', year: 2025, name: bilingual('LabVerse', 'LabVerse'),
-    purpose: bilingual('Mühendislik öğrencilerinin laboratuvar deneylerini dijital ortamda inceleyebileceği bir platform tasarlamak.', 'Design a platform that lets engineering students explore lab experiments in a digital environment.'),
     cover: bilingual('covers/optimized/labverse-tr.webp', 'covers/optimized/labverse-en.webp'),
     flushCover: true,
     summary: bilingual('Artırılmış gerçeklik destekli mühendislik laboratuvarı konsepti.', 'An augmented reality concept for engineering laboratories.'),
-    detail: bilingual('LabVerse için artırılmış gerçeklik ve yapay zekâ destekli bir mühendislik laboratuvarı platformunun konsept ve tasarımı üzerinde çalıştım. Proje tasarım aşamasında.', 'For LabVerse, I worked on the concept and design of an engineering laboratory platform that combines augmented reality and AI. The project is at the design stage.'),
+    detailSummary: bilingual(
+      'AR ve yapay zekâ ile mühendislik laboratuvarı deneylerini daha erişilebilir, güvenli ve etkileşimli hâle getirmeyi amaçlayan bir platform konsepti.',
+      'An AR and AI platform concept for making engineering lab experiments more accessible, safer and more interactive.',
+    ),
+    overview: [
+      bilingual(
+        'Sınırlı laboratuvar saatleri, pahalı ekipman ve güvenlik riskleri öğrencilerin devre deneylerini tekrar etmesini zorlaştırıyor. LabVerse, öğrencilerin AR veya VR ortamında 3B bileşenlerle devre kurup sanal ölçüm cihazlarıyla deney yapabilmesini hedefliyor.',
+        'Limited lab time, expensive equipment and safety risks make it harder for students to repeat circuit experiments. LabVerse proposes an AR or VR environment where students could build circuits from 3D components and test them with virtual instruments.',
+      ),
+      bilingual(
+        'Tasarlanan yapay zekâ asistanı hatalı bağlantıları işaretleyip öğrencinin seviyesine göre yönlendirme sunacak. Öğretim üyesi paneli deney atama, ilerleme takibi ve rapor değerlendirme için tasarlandı. Kurumların ölçeklenebilir bir bulut SaaS altyapısı üzerinden erişmesi planlandı.',
+        'The proposed AI assistant would flag incorrect connections and tailor guidance to each student’s level. The instructor dashboard was designed for assigning experiments, tracking progress and reviewing reports. Institutions would access it through a scalable cloud SaaS platform.',
+      ),
+      bilingual(
+        'Apple Vision Pro için ilk AR geliştirme denemesine teknik zorluklar nedeniyle ara verdik. Yazılım Gereksinim Analizi dersinde projeyi yeniden ele alıp kullanıcı ihtiyaçlarını, gereksinimleri, kullanım senaryolarını ve mimariyi belgelendirdik. Çalışma, sistem tasarımı ve Gemini destekli arayüz taslakları aşamasında kaldı.',
+        'We paused an initial AR development attempt for Apple Vision Pro after running into technical challenges. We revisited the idea in our Software Requirements Analysis course and documented user needs, requirements, use cases and architecture. The work reached the system design and Gemini-assisted interface mockup stage.',
+      ),
+    ],
+    gallery: [
+      { file: 'evidence/labverse/student-dashboard.webp', caption: bilingual('Öğrenci paneli · Deneyler, ilerleme ve AR laboratuvarına giriş', 'Student dashboard · Experiments, progress and AR lab access') },
+      { file: 'evidence/labverse/ar-components.webp', caption: bilingual('AR devre simülasyonu · Sanal bileşen seçimi ve yerleştirme', 'AR circuit simulation · Selecting and placing virtual components') },
+      { file: 'evidence/labverse/fault-feedback.webp', caption: bilingual('Hata analizi · Hatalı bağlantının işaretlenmesi ve düzeltme önerisi', 'Fault analysis · A flagged connection and suggested correction') },
+      { file: 'evidence/labverse/experiment-report.webp', caption: bilingual('Deney raporu · Ölçümler, grafikler ve PDF dışa aktarma', 'Experiment report · Measurements, charts and PDF export') },
+      { file: 'evidence/labverse/instructor-dashboard.webp', caption: bilingual('Öğretim üyesi paneli · Sınıf ilerlemesi ve yaygın bağlantı hataları', 'Instructor dashboard · Class progress and common wiring errors') },
+    ],
     categories: ['ai','design'], stack: { concepts: [bilingual('Artırılmış gerçeklik', 'Augmented reality'), bilingual('Yapay zekâ', 'Artificial intelligence')] },
   },
   {

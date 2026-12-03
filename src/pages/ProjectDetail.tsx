@@ -7,6 +7,7 @@ import { pageCopy } from '../i18n/pages'
 import { BertCrfResearch } from './BertCrfResearch'
 import { DatabaseDesignDetails } from './DatabaseDesignDetails'
 import { HvacSimulationDetails } from './HvacSimulationDetails'
+import { LabVerseDetails, labVerseGalleryCopy } from './LabVerseDetails'
 import { MovieRecommendationDetails } from './MovieRecommendationDetails'
 import { PageHeader } from './PageHeader'
 import './project-detail.css'
@@ -34,6 +35,7 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
   const isArduino = project.slug === 'arduino-guvenlik'
   const isHvac = project.slug === 'hvac'
   const isDatabaseDesign = project.slug === 'veritabani-tasarimi'
+  const isLabVerse = project.slug === 'labverse'
   const dialog = useRef<HTMLDialogElement>(null)
   const opener = useRef<HTMLAnchorElement | null>(null)
   const galleryTrack = useRef<HTMLDivElement>(null)
@@ -44,7 +46,7 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
   const gallery = (project.gallery ?? []).filter(item => item.file && !failed.includes(assetPath + item.file))
     .map(item => ({ src: assetPath + item.file, caption: item.caption[lang] }))
   const hasCarousel = gallery.length > 0
-  const initialGalleryIndex = gallery.length > 2 ? 1 : 0
+  const initialGalleryIndex = !isLabVerse && gallery.length > 2 ? 1 : 0
   const activeGalleryIndex = Math.min(galleryIndex ?? initialGalleryIndex, gallery.length - 1)
   const current = gallery[activeGalleryIndex]
   const stack = projectStack(project, lang)
@@ -129,6 +131,31 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
     </a>
   }
 
+  const gallerySection = hasCarousel && !isDatabaseDesign && <section
+    className={'detail-section detail-gallery-carousel' + (isLabVerse ? ' labverse-gallery' : '')}
+    aria-label={isLabVerse ? labVerseGalleryCopy[lang].title : t.gallery}>
+    {isHvac && <h2 className="hvac-gallery-heading">{lang === 'tr' ? 'Çalışan simülasyon' : 'Simulation in operation'}</h2>}
+    {isLabVerse && <>
+      <h2>{labVerseGalleryCopy[lang].title}</h2>
+      <p className="labverse-gallery-intro">{labVerseGalleryCopy[lang].intro}</p>
+    </>}
+    <div className="gallery-media-row">
+      {gallery.length > 1 && galleryArrow(-1, galleryId)}
+      <div ref={galleryTrack} id={galleryId} className="detail-gallery-track" tabIndex={0}
+        onScroll={event => syncGallery(event.currentTarget)}
+        onKeyDown={event => {
+          if (event.target !== event.currentTarget || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return
+          event.preventDefault()
+          moveGallery(event.key === 'ArrowRight' ? 1 : -1)
+        }}>
+        {gallery.map(image => <figure key={image.src}>{imageLink(image)}</figure>)}
+      </div>
+      {gallery.length > 1 && galleryArrow(1, galleryId)}
+      {isLabVerse && <p className="labverse-gallery-caption">{current?.caption}</p>}
+    </div>
+    {galleryDots()}
+  </section>
+
   return <article className={'fh-content detail detail--project' + (isArduino ? ' detail--arduino' : '')}><div className="listing-inner">
     <a href="/projeler/" className="project-back" aria-label={t.backToProjects}>
       <ArrowLeft size={20} aria-hidden="true"/>
@@ -146,23 +173,7 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
       {highlights.length > 0 && <Tags label={t.technologies} items={highlights}/>}
     </div>
 
-    {hasCarousel && !isDatabaseDesign && <section className="detail-section detail-gallery-carousel" aria-label={t.gallery}>
-      {isHvac && <h2 className="hvac-gallery-heading">{lang === 'tr' ? 'Çalışan simülasyon' : 'Simulation in operation'}</h2>}
-      <div className="gallery-media-row">
-        {gallery.length > 1 && galleryArrow(-1, galleryId)}
-        <div ref={galleryTrack} id={galleryId} className="detail-gallery-track" tabIndex={0}
-          onScroll={event => syncGallery(event.currentTarget)}
-          onKeyDown={event => {
-            if (event.target !== event.currentTarget || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return
-            event.preventDefault()
-            moveGallery(event.key === 'ArrowRight' ? 1 : -1)
-          }}>
-          {gallery.map(image => <figure key={image.src}>{imageLink(image)}</figure>)}
-        </div>
-        {gallery.length > 1 && galleryArrow(1, galleryId)}
-      </div>
-      {galleryDots()}
-    </section>}
+    {!isLabVerse && gallerySection}
 
     {project.simulation && <section className="detail-section detail-simulation">
       <h2>{project.simulation.title[lang]}</h2>
@@ -197,6 +208,7 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
         </div>}
       </div>
     </section>}
+    {isLabVerse && <>{gallerySection}<LabVerseDetails lang={lang}/></>}
     {Boolean(project.features?.length) && <section className="detail-section">
       <h2>{t.features}</h2>
       <ul className="detail-prose detail-features">
@@ -238,7 +250,7 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
       </figcaption>
       {imageLink(image)}
     </figure>)}/>}
-    {stack.length > 0 && <section className="detail-section">
+    {!isLabVerse && stack.length > 0 && <section className="detail-section">
       <h2>{t.stack}</h2>
       <dl className="detail-stack">{stack.map(group => <div key={group.label}>
         <dt>{group.label}</dt><dd><Tags label={group.label} items={group.items}/></dd>
