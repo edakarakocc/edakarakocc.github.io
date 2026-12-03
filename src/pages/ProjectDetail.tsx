@@ -5,6 +5,7 @@ import { profile } from '../data/profile'
 import type { Language } from '../i18n/copy'
 import { pageCopy } from '../i18n/pages'
 import { BertCrfResearch } from './BertCrfResearch'
+import { HvacSimulationDetails } from './HvacSimulationDetails'
 import { PageHeader } from './PageHeader'
 import './project-detail.css'
 
@@ -29,6 +30,7 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
   const t = pageCopy[lang]
   const name = project.name[lang]
   const isArduino = project.slug === 'arduino-guvenlik'
+  const isHvac = project.slug === 'hvac'
   const dialog = useRef<HTMLDialogElement>(null)
   const opener = useRef<HTMLAnchorElement | null>(null)
   const galleryTrack = useRef<HTMLDivElement>(null)
@@ -142,6 +144,7 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
     </div>
 
     {hasCarousel && <section className="detail-section detail-gallery-carousel" aria-label={t.gallery}>
+      {isHvac && <h2 className="hvac-gallery-heading">{lang === 'tr' ? 'Çalışan simülasyon' : 'Simulation in operation'}</h2>}
       <div className="gallery-media-row">
         {gallery.length > 1 && galleryArrow(-1, galleryId)}
         <div ref={galleryTrack} id={galleryId} className="detail-gallery-track" tabIndex={0}
@@ -220,6 +223,7 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
       </div>
     </section>}
     {project.slug === 'bert-crf' && <BertCrfResearch lang={lang}/>}
+    {isHvac && <HvacSimulationDetails lang={lang}/>}
     {stack.length > 0 && <section className="detail-section">
       <h2>{t.stack}</h2>
       <dl className="detail-stack">{stack.map(group => <div key={group.label}>

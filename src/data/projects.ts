@@ -474,14 +474,39 @@ export const projects: Project[] = [
   {
     team: true, status: bilingual('Simülasyon', 'Simulation'),
     contribution: bilingual('Simülasyon çekirdeğini, komut satırı çalıştırıcısını ve Streamlit izleme panelini geliştirdim.', 'I developed the simulation core, the command-line runner and the Streamlit dashboard.'),
-    gallery: [{ file: 'evidence/hvac.webp', caption: bilingual('Simülasyon çalışırken Streamlit panelinde bir bölgenin havalandırma kararı ve sentetik sensör uyarıları.', 'Ventilation decision and synthetic sensor alerts for one zone in the running Streamlit simulation.') }],
+    gallery: [
+      { file: 'evidence/hvac/01-zone-live.webp', caption: bilingual('Üretim bölgesinde etkin havalandırma ve anlık güvenlik uyarıları', 'Active ventilation and safety alerts in the production zone') },
+      { file: 'evidence/hvac/02-zone-priority.webp', caption: bilingual('Paketleme bölgesinde havalandırma ihtiyacı ve diğer bölgelere verilen öncelik', 'Ventilation demand in packaging while other zones receive priority') },
+      { file: 'evidence/hvac/03-factory-trends.webp', caption: bilingual('Fabrika genelinde sentetik sıcaklık, hedef sıcaklık ve hava kalitesi eğilimleri', 'Factory-wide trends in synthetic temperature, setpoint and air quality') },
+      { file: 'evidence/hvac/04-factory-summary.webp', caption: bilingual('Bölge etkinleştirme sayaçları ve simüle edilen baret durumlarının özeti', 'Zone activation counts and a summary of simulated helmet events') },
+    ],
     slug: 'hvac', year: 2026, name: bilingual('HVAC Sistem Simülasyonu', 'HVAC System Simulation'),
-    purpose: bilingual('Doluluk ve hava kalitesi değiştiğinde bir fabrikanın havalandırma ihtiyacını sentetik ölçümlerle değerlendirmek.', 'Use synthetic readings to assess a factory’s ventilation needs as occupancy and air quality change.'),
     cover: bilingual('covers/optimized/hvac-tr.webp', 'covers/optimized/hvac-en.webp'),
     flushCover: true,
     summary: bilingual('Sentetik ölçümlerle havalandırma kararlarının simülasyonu.', 'Simulating ventilation decisions using synthetic measurements.'),
-    detail: bilingual('Bu ekip prototipinde doluluk, CO₂ ve hava kalitesi ölçümleri simüle ediliyor. Bulanık mantık denetleyicisi havalandırma ihtiyacını hesaplıyor. Dört bölgenin durumu ve güvenlik uyarıları Streamlit panelinden izlenebiliyor.', 'This team prototype simulates occupancy, CO₂ and air quality readings. A fuzzy logic controller estimates ventilation demand, and a Streamlit dashboard shows the status of four zones alongside safety alerts.'),
-    categories: ['ai'], stack: { languages: ['Python'], frameworks: ['Streamlit'] }, repository: 'HVACSistemSimulasyonu',
+    detailSummary: bilingual(
+      'Fabrika doluluğu ve hava kalitesine göre havalandırmayı önceliklendiren, iş güvenliği uyarılarını aynı panelde gösteren bir ekip simülasyonu.',
+      'A team simulation that prioritises factory ventilation based on occupancy and air quality, with safety alerts in the same dashboard.',
+    ),
+    overview: [
+      bilingual(
+        'Fabrika içinde doluluk ve hava kalitesi bölgeden bölgeye değişebilir. Enerji verimliliğini hedefleyen bu prototipte havalandırma, ihtiyacı daha yüksek bölgelere öncelik verir. İş güvenliği uyarıları aynı izleme panelinde takip edilir.',
+        'Occupancy and air quality can vary across a factory. This prototype explores an energy-efficiency strategy that prioritises areas with higher ventilation demand. The same dashboard tracks occupational safety alerts.',
+      ),
+      bilingual(
+        'Çalışma, Takım Çalışması dersi kapsamında beş kişilik multidisipliner bir ekip tarafından geliştirildi. Ekipte iki Endüstri Mühendisliği, bir Elektrik-Elektronik Mühendisliği, bir Biyomedikal Mühendisliği ve bir Bilgisayar Mühendisliği öğrencisi yer aldı.',
+        'We developed the project in the Teamwork course as a multidisciplinary team of five students, with two from Industrial Engineering and one each from Electrical and Electronics Engineering, Biomedical Engineering and Computer Engineering.',
+      ),
+    ],
+    categories: ['ai'],
+    highlights: ['Python', 'Streamlit'],
+    stack: {
+      languages: ['Python'],
+      frameworks: ['Streamlit'],
+      models: [bilingual('Bulanık mantık', 'Fuzzy logic'), bilingual('Bölge önceliklendirme', 'Zone prioritisation')],
+      datasets: [bilingual('Sentetik sensör ve doluluk verileri', 'Synthetic sensor and occupancy data')],
+    },
+    repository: 'HVACSistemSimulasyonu',
   },
   {
     slug: 'film-tavsiye', year: 2026, name: bilingual('Film Tavsiye Sistemi', 'Film Recommendation System'),
