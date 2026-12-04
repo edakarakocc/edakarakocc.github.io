@@ -130,6 +130,8 @@
 .detail-gallery-track > figure:only-child .detail-image-link {max-width:760px;margin-inline:auto}
 .detail-gallery-track .detail-image-link:focus-visible {outline-offset:-3px}
 .detail-gallery-track img {aspect-ratio:auto 1365 / 850}
+.detail-gallery-track img[src^="/assets/projects/evidence/ziyaretci-yonetim/"] {aspect-ratio:auto 1720 / 640}
+.detail-gallery-track img[src^="/assets/projects/evidence/hastane/"] {aspect-ratio:auto 2100 / 964}
 .detail-gallery-track:has(.detail-image-link:is([href^="/assets/projects/didik-ui/"], [href^="/assets/projects/fzt-ece-app/"])) {
   padding-inline:max(22px, (100% - 236px) / 2);
 }
