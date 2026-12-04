@@ -124,7 +124,7 @@ export const projects: Project[] = [
         portfolio: 'https://edakarakocc.github.io/',
       },
       {
-        name: 'İlhan',
+        name: 'İlhan Kılıç',
         contribution: bilingual(
           'Video işleme, yüz koruma ve seçici geri yükleme üzerinde çalıştı. Güvenlik, test ve kararlılığa katkı sağladı.',
           'Worked on video processing, face protection and selective restoration. Contributed to security, testing and stability.',
