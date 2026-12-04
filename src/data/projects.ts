@@ -830,12 +830,61 @@ export const projects: Project[] = [
   },
   {
     slug: 'kutuphane', year: 2024, name: bilingual('Kütüphane Envanter Sistemi', 'Library Inventory System'),
-    purpose: bilingual('Kütüphanede kitap ekleme, güncelleme ve üye kaydı gibi temel işlemleri bir araya getirmek.', 'Bring together basic library tasks such as adding and updating books and registering members.'),
     cover: bilingual('covers/optimized/kutuphane-tr.webp', 'covers/optimized/kutuphane-en.webp'),
     flushCover: true,
-    summary: bilingual('Kitap ve üye kayıtlarının yönetimi.', 'Managing book and member records.'),
-    detail: bilingual('Üniversitenin ilk yılında geliştirdiğim Python uygulamasında personel menüsünden kitap ekleme, güncelleme ve silme işlemleri yapılabiliyor.', 'I built this Python application in my first year at university. Its staff menu supports adding, updating and deleting book records.'),
-    categories: ['design'], stack: { languages: ['Python'] }, repository: 'KutuphaneEnvanterSistemi',
+    summary: bilingual(
+      'Kitap envanteri, öğrenci üyeliği ve ödünç kayıtları için bir Python uygulaması.',
+      'A Python application for managing book inventory, student memberships and loans.',
+    ),
+    detailSummary: bilingual(
+      'Personelin kitap envanterini yönetmesini, öğrencilerin türe göre kitap bulmasını, ödünç almasını ve iade etmesini sağlayan bir Python komut satırı uygulaması.',
+      'A Python command-line application for staff to manage book records and for students to find books by genre, borrow them and return them.',
+    ),
+    purpose: bilingual(
+      'Kitap kayıtlarını ve ödünç işlemlerini tek yerde toplamak, bu senaryo üzerinden Python’da kullanıcı girdisi ve dosya işlemlerini uygulamak.',
+      'Bring book records and lending together while practising user input and file handling in Python.',
+    ),
+    overview: [
+      bilingual(
+        'Üniversitenin ilk yılında geliştirdiğim uygulama, personel ve öğrencilere ayrı menüler sunar. Kitap kayıtlarında başlık, yazar, ISBN, yayınevi, yayın yılı, tür ve ödünç durumu tutulur.',
+        'I built this application in my first year at university. It offers separate menus for staff and students. Book records include the title, author, ISBN, publisher, publication year, genre and loan status.',
+      ),
+      bilingual(
+        'Ana menü, kayıt oluşturma ve doğrulama işlevlerini ayrı Python modüllerinden çağırır. Kitap, personel, öğrenci ve ödünç kayıtları ayrı metin dosyalarında virgülle ayrılmış satırlar olarak saklanır.',
+        'The main menu calls functions from separate Python modules to register and verify users. Book, staff, student and loan records are stored as comma-separated lines in separate text files.',
+      ),
+    ],
+    featureGroups: [
+      {
+        title: bilingual('Personel ve envanter', 'Staff and inventory'),
+        items: [
+          bilingual(
+            'Personel yeni kitap ekleyebilir, mevcut kitabı başlığına göre bulup seçtiği alanı güncelleyebilir veya kaydı silebilir.',
+            'Staff can add books, look up an existing book by title to update a selected field, or delete its record.',
+          ),
+        ],
+      },
+      {
+        title: bilingual('Öğrenci ve ödünç işlemleri', 'Students and lending'),
+        items: [
+          bilingual(
+            'Öğrenciler kayıt oluşturabilir ve girdikleri türle eşleşen kitap başlıklarını listeleyebilir.',
+            'Students can register and list book titles that match a genre they enter.',
+          ),
+          bilingual(
+            'Ödünç alma işlemi, kitabın uygunluğunu ve öğrenci kaydını kontrol eder. İade edildiğinde ödünç kaydı işaretlenir ve kitap tekrar ödünç alınabilir duruma gelir.',
+            'The borrowing flow checks book availability and looks up the student record. On return, the loan is marked as returned and the book becomes available again.',
+          ),
+        ],
+      },
+    ],
+    categories: ['design'],
+    stack: {
+      languages: ['Python'],
+      interface: [bilingual('Komut satırı (CLI)', 'Command-line interface (CLI)')],
+      backend: [bilingual('Metin dosyaları', 'Plain text files')],
+    },
+    repository: 'KutuphaneEnvanterSistemi',
   },
 ]
 const featuredSlugs = ['secureface', 'fzt-ece-karakoc', 'bert-crf']
