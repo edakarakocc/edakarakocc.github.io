@@ -633,13 +633,71 @@ export const projects: Project[] = [
     categories: ['design'], stack: { modelling: ['UML', 'DFD'] },
   },
   {
-    slug: 'hangman', year: 2024, name: bilingual('Hangman Oyunu', 'Hangman Game'),
-    purpose: bilingual('Klasik kelime tahmin oyununu temel web teknolojileriyle tarayıcıya taşımak.', 'Bring the classic word-guessing game to the browser using core web technologies.'),
+    slug: 'hangman', year: 2024, name: bilingual('Adam Asmaca Oyunu', 'Hangman Game'),
     cover: bilingual('covers/optimized/hangman-tr.webp', 'covers/optimized/hangman-en.webp'),
     flushCover: true,
-    summary: bilingual('Tarayıcıda oynanan kelime tahmin oyunu.', 'A word guessing game for the browser.'),
-    detail: bilingual('Kelime tahmin oyununu HTML, CSS ve JavaScript kullanarak web için geliştirdim. Oyuncu harfleri seçerek kelimeyi bulmaya çalışıyor.', 'I built this word guessing game for the web with HTML, CSS and JavaScript. The player guesses letters to reveal the word.'),
-    categories: ['web'], stack: { languages: ['HTML', 'CSS', 'JavaScript'] },
+    summary: bilingual(
+      'C# ve .NET 7 ile geliştirilmiş bir konsol oyunu. Oyuncu, rastgele seçilen İngilizce kelimeyi altı farklı yanlış tahmine ulaşmadan harf harf bulmaya çalışır.',
+      'A C# console game built with .NET 7. Players guess a randomly selected English word one letter at a time before making six distinct wrong guesses.',
+    ),
+    overview: [
+      bilingual(
+        'Oyun, bilgisayar ve yazılımla ilgili dokuz İngilizce kelimeden birini rastgele seçer ve her harfi bir alt çizgiyle gizler. Doğru bir tahmin, harfin kelimedeki bütün konumlarını açar. Her yeni yanlış harf listeye eklenir ve terminaldeki ASCII çizimini bir aşama ilerletir.',
+        'The game chooses one of nine computing-related English words and displays an underscore for each hidden letter. A correct guess reveals every occurrence of that letter. Each new mistake is added to the list of incorrect letters and advances the ASCII drawing in the terminal.',
+      ),
+      bilingual(
+        'Geçersiz girdilerde oyun yeni bir harf ister. Aynı yanlış harfin yeniden girilmesi sayacı artırmaz. Kelimenin tüm harfleri açıldığında oyuncu kazanır. Altıncı farklı yanlış harf oyunu bitirir.',
+        'Invalid input prompts the player to try again. Repeating an incorrect letter leaves the mistake count unchanged. The player wins by revealing the entire word. The sixth distinct wrong guess ends the game.',
+      ),
+    ],
+    purpose: bilingual(
+      'Klasik adam asmaca kurallarını komut satırına aktararak C#’ta kullanıcı girdisini doğrulama, koleksiyonlarla oyun durumunu saklama ve oyun döngüsünü yönetme pratiği yapmak.',
+      'Implement classic Hangman rules in a command-line game to practise input validation, collection-based state tracking and control flow in C#.',
+    ),
+    contribution: bilingual(
+      'Karakter dizisiyle konum bazlı eşleştirmeyi, listelerle tahmin takibini ve girdi doğrulamayı tek bir oyun döngüsünde birleştirdim.',
+      'I combined position-based character matching, collection-based guess tracking and input validation in a single game loop.',
+    ),
+    gallery: [
+      { file: 'evidence/hangman/01-game-start.png', caption: bilingual('Başlangıç · Gizli kelime ve ilk tahmin istemi', 'Game start · Hidden word and first guess prompt') },
+      { file: 'evidence/hangman/02-correct-guess.png', caption: bilingual('Doğru tahmin · Büyük A girdisi iki a konumunu açıyor', 'Correct guess · An uppercase A reveals both a positions') },
+      { file: 'evidence/hangman/03-wrong-guess.png', caption: bilingual('Yanlış tahmin · ASCII çizimi ve hatalı harf listesi güncelleniyor', 'Wrong guess · The ASCII drawing and incorrect letter list are updated') },
+      { file: 'evidence/hangman/04-winning-screen.png', caption: bilingual('Kazanma · Kelimenin tüm harfleri açılıyor', 'Winning screen · The entire word is revealed') },
+      { file: 'evidence/hangman/05-game-over.png', caption: bilingual('Oyun sonu · Altıncı farklı yanlış tahmin', 'Game over · The sixth distinct wrong guess') },
+    ],
+    featureGroups: [
+      {
+        title: bilingual('Oynanış', 'Gameplay'),
+        items: [
+          bilingual('Dokuz kelimelik listeden rastgele seçim ve tek harfli tahmin.', 'Random selection from a nine-word list and single-letter guesses.'),
+          bilingual('Doğru harfin tüm konumlarını açma, farklı yanlış harfleri listeleme ve ASCII çizimini güncelleme.', 'Reveals every occurrence of a correct letter, lists distinct wrong guesses and updates the ASCII drawing.'),
+        ],
+      },
+      {
+        title: bilingual('Oyun algoritması', 'Game algorithm'),
+        items: [
+          bilingual(
+            'Random.Next ile seçilen kelime bir karakter dizisine dönüştürülür. Aynı uzunluktaki bir List<char>, doğru tahmin edilen konumları saklar.',
+            'Random.Next selects the word, which is then converted to a character array. A same-length List<char> tracks the positions that have been revealed.',
+          ),
+          bilingual(
+            'Girdi küçük harfe çevrilir. Uzunluk kontrolü ve char.IsLetter ile tek harf olduğu doğrulanır. Bir for döngüsü, kelimedeki bütün eşleşmeleri tek tahminde açar.',
+            'Input is lowercased, then checked for length and char.IsLetter to accept exactly one letter. An indexed for loop reveals every matching position in one guess.',
+          ),
+          bilingual(
+            'Yanlış harfler ayrı bir listede tutulur. Contains, tekrarları sayaca eklemeyi önler. DisplayHangman metodu bir switch ile yanlış tahmin sayısına karşılık gelen ASCII çizimini seçer.',
+            'A separate list tracks wrong letters. Contains keeps duplicate misses from increasing the count. DisplayHangman uses a switch to select the ASCII drawing for the current mistake count.',
+          ),
+        ],
+      },
+    ],
+    categories: ['design'],
+    stack: {
+      languages: ['C#'],
+      frameworks: ['.NET 7'],
+      interface: [bilingual('Konsol uygulaması', 'Console application')],
+    },
+    repository: 'HangmanGame',
   },
   {
     slug: 'ziyaretci-yonetim', year: 2024, name: bilingual('Ziyaretçi Yönetim Sistemi', 'Visitor Management System'),
