@@ -52,17 +52,22 @@ function App() {
     const line = indicator.current
     if (!navigation || !line) return
     const current = navigation.querySelector<HTMLAnchorElement>('[aria-current="page"]')
-    if (!current) return
-    function positionLine() {
-      if (!current?.offsetWidth || !line) return
-      line.style.setProperty('--nav-x', current.offsetLeft + 'px')
-      line.style.setProperty('--nav-width', current.offsetWidth + 'px')
+    const label = current?.querySelector('span')
+    if (!current || !label) return
+    const positionLine = () => {
+      if (!current.offsetWidth) return
+      const text = label.getBoundingClientRect()
+      const left = text.left - navigation.getBoundingClientRect().left - navigation.clientLeft + navigation.scrollLeft
+      line.style.setProperty('--nav-x', left + 'px')
+      line.style.setProperty('--nav-width', text.width + 'px')
+      line.style.setProperty('--nav-row-left', current.offsetLeft + 'px')
       line.style.setProperty('--nav-row-top', current.offsetTop + 'px')
       line.style.setProperty('--nav-row-height', current.offsetHeight + 'px')
     }
     positionLine()
     const observer = new ResizeObserver(positionLine)
     observer.observe(navigation)
+    observer.observe(label)
     navigation.querySelectorAll('a').forEach(link => observer.observe(link))
     return () => observer.disconnect()
   }, [active, lang, modernHeader, menu])
@@ -96,7 +101,7 @@ function App() {
       <div className="bar">
         <a className="monogram" href="/" aria-label={profile.name} onClick={() => setMenu(false)}>{modernHeader ? 'edakarakocc' : <>ek<span>.</span></>}</a>
         <nav ref={nav} id="navigation" aria-label={t.navigation} className={menu ? 'expanded' : ''} data-navigated={hasNavigated || undefined}>
-          {links.map(link => <a key={link.href} href={link.href} onClick={() => setMenu(false)} aria-current={link.current ? 'page' : undefined}>{link.label}</a>)}
+          {links.map(link => <a key={link.href} href={link.href} onClick={() => setMenu(false)} aria-current={link.current ? 'page' : undefined}><span>{link.label}</span></a>)}
           <span ref={indicator} className="nav-indicator" aria-hidden="true"/>
         </nav>
         <div className="controls">

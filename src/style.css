@@ -110,7 +110,7 @@ footer {display:flex;justify-content:space-between;padding:28px 2.2%;font-size:1
   nav a {min-height:43px;padding-inline:10px}
   nav a[aria-current] {background:var(--surface)}
   .nav-indicator {
-    left:var(--nav-x,0px);top:calc(var(--nav-row-top,0px) + 10px);bottom:auto;
+    left:var(--nav-row-left,0px);top:calc(var(--nav-row-top,0px) + 10px);bottom:auto;
     width:2px;height:calc(var(--nav-row-height,20px) - 20px);transform:none;
   }
   .hero {padding-inline:0;gap:5%}
