@@ -10,6 +10,7 @@ import { HvacSimulationDetails } from './HvacSimulationDetails'
 import { LabVerseDetails, labVerseGalleryCopy } from './LabVerseDetails'
 import { MovieRecommendationDetails } from './MovieRecommendationDetails'
 import { PageHeader } from './PageHeader'
+import { SystemModellingDetails, systemModellingHighlights } from './SystemModellingDetails'
 import './project-detail.css'
 
 const assetPath = '/assets/projects/'
@@ -36,6 +37,7 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
   const isHvac = project.slug === 'hvac'
   const isDatabaseDesign = project.slug === 'veritabani-tasarimi'
   const isLabVerse = project.slug === 'labverse'
+  const isSystemModelling = project.slug === 'sistem-modelleme'
   const dialog = useRef<HTMLDialogElement>(null)
   const opener = useRef<HTMLAnchorElement | null>(null)
   const galleryTrack = useRef<HTMLDivElement>(null)
@@ -50,7 +52,7 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
   const activeGalleryIndex = Math.min(galleryIndex ?? initialGalleryIndex, gallery.length - 1)
   const current = gallery[activeGalleryIndex]
   const stack = projectStack(project, lang)
-  const highlights = project.highlights ?? stack.flatMap(group => group.items)
+  const highlights = isSystemModelling ? systemModellingHighlights[lang] : project.highlights ?? stack.flatMap(group => group.items)
   const overview = project.overview ?? (project.detail ? [project.detail] : [])
   const repositoryUrl = project.repositoryUrl ?? (project.repository && profile.github + '/' + project.repository)
 
@@ -250,7 +252,7 @@ export function ProjectDetail({ project, lang }: { project: Project; lang: Langu
       </figcaption>
       {imageLink(image)}
     </figure>)}/>}
-    {!isLabVerse && stack.length > 0 && <section className="detail-section">
+    {isSystemModelling ? <SystemModellingDetails lang={lang}/> : !isLabVerse && stack.length > 0 && <section className="detail-section">
       <h2>{t.stack}</h2>
       <dl className="detail-stack">{stack.map(group => <div key={group.label}>
         <dt>{group.label}</dt><dd><Tags label={group.label} items={group.items}/></dd>

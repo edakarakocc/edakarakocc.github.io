@@ -613,11 +613,23 @@ export const projects: Project[] = [
   },
   {
     slug: 'sistem-modelleme', year: 2025, name: bilingual('Sistem Modelleme Çalışmaları', 'System Modelling Studies'),
-    purpose: bilingual('Bir yazılımın gereksinimlerini, veri akışını ve davranışını farklı paydaşlara uygun diyagramlarla açıklamak.', 'Explain software requirements, data flow and behaviour with diagrams suited to different stakeholders.'),
     cover: bilingual('covers/optimized/sistem-modelleme-tr.webp', 'covers/optimized/sistem-modelleme-en.webp'),
     flushCover: true,
     summary: bilingual('Bir sistemin sınırlarını, davranışını ve bileşenlerini farklı diyagramlarla ifade etme.', 'Describing system boundaries, behaviour and components through diagrams.'),
-    detail: bilingual('Bağlam ve veri akış diyagramlarıyla sistem sınırlarını ve bilgi hareketini çalıştım. Kullanım durumu, etkinlik, sıra, sınıf ve durum diyagramlarıyla bir sistemin farklı görünümlerini modelledim.', 'I studied system boundaries and information movement through context and data flow diagrams. I modelled different views of a system using use case, activity, sequence, class and state diagrams.'),
+    detailSummary: bilingual(
+      'Üniversite Ders Kayıt Sistemi’nde dönemlik ders seçimini, danışman onayını ve öğrenci işleri süreçlerini ele alan bir analiz ve modelleme çalışması.',
+      'An analysis and modelling study of a university course registration system covering semester course selection, advisor approval and registrar operations.',
+    ),
+    overview: [
+      bilingual(
+        'İzmir Bakırçay Üniversitesi Yazılım Mühendisliği dersi kapsamında bu çalışmayı bireysel olarak hazırladım. Öğrencinin dönemlik ders seçimini, danışmanın akademik uygunluk değerlendirmesini ve öğrenci işlerinin kayıt yönetimini tek süreçte modelledim.',
+        'I completed this individual project for the Software Engineering course at İzmir Bakırçay University. I modelled how students select courses for a semester, advisors review their choices and the registrar manages enrolment.',
+      ),
+      bilingual(
+        'Kapsam, ders seçimi sırasında kontenjan, ön koşul ve program çakışması gibi kontrollerin tanımlanmasından onay, ret ve ekle-bırak durumlarının modellenmesine kadar uzanıyor. Projenin çıktıları sistem analizi ve tasarım modelleridir.',
+        'The scope runs from defining checks such as seat availability, prerequisites and timetable conflicts to modelling approval, rejection and add/drop states. The project produced system analysis and design models.',
+      ),
+    ],
     categories: ['design'], stack: { modelling: ['UML', 'DFD'] },
   },
   {

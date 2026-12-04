@@ -1,0 +1,230 @@
+.system-model-roles.detail-modes {
+  margin-block: 0 16px;
+}
+
+.system-model-roles > div:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.detail-section.system-model-diagrams {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(22px, 3vw, 38px);
+}
+
+.system-model-group h3 {
+  margin: 0 0 12px;
+  font: 400 clamp(20px, 2vw, 26px)/1.2 var(--display);
+}
+
+.system-model-diagrams .system-model-figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.7fr);
+  gap: clamp(14px, 3vw, 40px);
+  align-items: start;
+  padding-block: clamp(16px, 2vw, 24px);
+  border-top: 1px solid var(--edge);
+}
+
+.system-model-diagrams .system-model-figure--wide {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.system-model-figure h4 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.system-model-figure p {
+  max-width: 74ch;
+  margin: 0;
+  color: var(--sub);
+  line-height: 1.65;
+}
+
+.system-diagram-scroll {
+  min-width: 0;
+  overflow: auto;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: var(--panel-radius);
+  scrollbar-width: thin;
+}
+
+.system-diagram-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--link);
+  font-size: .875rem;
+}
+
+.system-diagram-open:hover {
+  text-decoration: underline;
+}
+
+.system-diagram {
+  --diagram-border: color-mix(in srgb, var(--edge) 65%, var(--outline));
+  display: block;
+  width: 100%;
+  min-width: min(var(--diagram-min-width), 1120px);
+  height: auto;
+  color: var(--text);
+  font: 15px var(--sans);
+}
+
+.system-diagram text {
+  fill: currentColor;
+  stroke: none;
+}
+
+.system-diagram .diagram-line,
+.system-diagram .diagram-lifeline,
+.system-diagram .diagram-divider {
+  fill: none;
+  stroke: var(--outline);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.system-diagram .diagram-lifeline,
+.system-diagram .diagram-divider {
+  stroke: var(--diagram-border);
+}
+
+.system-diagram .diagram-arrow {
+  fill: var(--outline);
+}
+
+.system-diagram .diagram-triangle {
+  fill: var(--card);
+  stroke: var(--outline);
+  stroke-width: 1.3;
+}
+
+.system-diagram .diagram-node,
+.system-diagram .diagram-actor,
+.system-diagram .diagram-frame {
+  fill: var(--card);
+  stroke: var(--diagram-border);
+  stroke-width: 1.3;
+}
+
+.system-diagram .diagram-frame {
+  fill: none;
+}
+
+.system-diagram .diagram-node,
+.system-diagram .diagram-class-header {
+  fill: var(--surface);
+}
+
+.system-diagram .diagram-node-label,
+.system-diagram .diagram-fragment {
+  fill: var(--accent);
+  font-weight: 600;
+}
+
+.system-diagram .diagram-link-label,
+.system-diagram .diagram-fragment {
+  fill: var(--sub);
+  stroke: var(--card);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.system-diagram .diagram-identifier {
+  fill: var(--link);
+  font-weight: 600;
+}
+
+.system-diagram-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(1500px, calc(100% - 20px));
+  height: min(1000px, calc(100dvh - 20px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  border-radius: var(--panel-radius);
+}
+
+.system-diagram-dialog::backdrop {
+  background: color-mix(in srgb, var(--scrim) 78%, transparent);
+}
+
+html:has(.system-diagram-dialog[open]) {
+  overflow: hidden;
+}
+
+.system-diagram-window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  padding: clamp(10px, 2vw, 20px);
+  background: var(--paper);
+}
+
+.system-diagram-toolbar,
+.system-diagram-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.system-diagram-toolbar {
+  justify-content: space-between;
+  padding-bottom: 8px;
+}
+
+.system-diagram-toolbar h3 {
+  font: 400 clamp(18px, 2.4vw, 26px)/1.2 var(--display);
+}
+
+.system-diagram-controls output {
+  min-width: 5ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: .875rem;
+}
+
+.system-diagram-controls button {
+  width: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--edge);
+}
+
+.system-diagram-controls button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.system-diagram-dialog .system-diagram-scroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.system-diagram-dialog .system-diagram {
+  --diagram-fit-width: calc((min(1000px, 100dvh - 20px) - 100px) * var(--diagram-aspect));
+  width: calc(max(var(--diagram-min-width), min(100%, var(--diagram-fit-width))) * var(--diagram-zoom));
+  min-width: 0;
+  margin-inline: auto;
+}
+
+@media (max-width: 800px) {
+  .system-model-diagrams .system-model-figure {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
