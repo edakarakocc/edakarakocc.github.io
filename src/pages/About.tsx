@@ -34,7 +34,6 @@ function CertificateDetail({certificate: c, lang, onDismiss}: LangProps & {certi
   const t = aboutCopy[lang]
   useEffect(() => {ref.current?.showModal()}, [])
   const close = () => ref.current?.close()
-  const linkLabel = c.portal ? t.portal : t.verify
   return <dialog className="ab-detail" ref={ref} aria-labelledby="cert-title" onClose={onDismiss}
     onClick={event => {
       if (event.target !== event.currentTarget) return
@@ -46,9 +45,9 @@ function CertificateDetail({certificate: c, lang, onDismiss}: LangProps & {certi
     <div className="ab-detail-grid"><img src={c.image} alt={c.name[lang]}/>
       <div className="ab-detail-copy"><div><h2 id="cert-title">{c.name[lang]}</h2><p>{c.issuer}</p><small>{c.issued[lang]}</small></div>
         <p>{c.description[lang]}</p>
-        {c.verification && <div><small>{c.portal ? t.portal : t.url}</small><a href={c.verification}>{c.verification}</a></div>}
+        {c.verification && <div><small>{t.url}</small><a href={c.verification}>{c.verification}</a></div>}
         {c.credential && <div><small>{c.credential.label[lang]}</small>{c.credential.value}</div>}
-        <div className="ab-modal-actions">{c.verification && <a href={c.verification}>{linkLabel} ↗</a>}<button type="button" onClick={close}>{t.close}</button></div>
+        {c.verification && <a className="ab-verify" href={c.verification}>{t.verify} ↗</a>}
       </div>
     </div>
   </dialog>

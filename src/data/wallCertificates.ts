@@ -9,7 +9,6 @@ export interface WallCertificate extends Certificate {
   issued: Localized
   position: readonly [number, number, number]
   frame: string
-  portal?: boolean
   credential?: { label: Localized; value: string }
 }
 
@@ -51,7 +50,7 @@ export const wallCertificates: WallCertificate[] = [
     caption: { tr: "TalentCoders TechCamp", en: "TalentCoders TechCamp" },
     issuer: "TalentCoders.co", wallIssuer: "TalentCoders.co",
     issued: { tr: "19–29 Ağustos 2024 · Katılım sertifikası", en: "19–29 August 2024 · Certificate of participation" },
-    description: { tr: "TalentCoders TechCamp programında 20’den fazla teknik eğitime katılım belgesi. Belge üzerinde doğrulayan kuruluş Globallycheck olarak belirtilmiştir.", en: "Certificate of participation in more than 20 technical training sessions at TalentCoders TechCamp. The certificate lists Globallycheck as the verifying organization." },
+    description: { tr: "TalentCoders TechCamp programında 20’den fazla teknik eğitime katılım belgesi.", en: "Certificate of participation in more than 20 technical training sessions at TalentCoders TechCamp." },
     position: [312, 1052, 244], frame: 'var(--frame-steel)',
     credential: { label: { tr: "DOĞRULAMA KODU", en: "Verification code" }, value: "TTCD4B2D7D2" },
   },
@@ -63,7 +62,6 @@ export const wallCertificates: WallCertificate[] = [
     issued: { tr: "24 Mart 2024 · Katılım belgesi", en: "24 March 2024 · Certificate of participation" },
     description: { tr: "Etkin Kampüs tarafından düzenlenen Canva Kariyer Zirvesi 2024 etkinliğine katılım belgesi.", en: "Certificate of participation in the Canva Career Summit 2024 organized by Etkin Kampüs." },
     position: [592, 1000, 244], frame: 'var(--frame-blue)',
-    verification: "https://digicertify.net", portal: true,
   },
   {
     number: 6, image: '/assets/certificates/python101.webp',
@@ -100,7 +98,6 @@ export const wallCertificates: WallCertificate[] = [
     issued: { tr: "Katılım sertifikası", en: "Certificate of participation" },
     description: { tr: "Teknoloji firmalarından uzmanların öğrencilerle buluştuğu Code Genius etkinliğine katılım belgesi.", en: "Certificate of participation in Code Genius, an event bringing students together with professionals from technology companies." },
     position: [872, 1032, 244], frame: 'var(--frame-blue)',
-    verification: "https://dogrulama.ogrencikariyeri.com", portal: true,
     credential: { label: { tr: "SERTİFİKA KODU", en: "Certificate code" }, value: "COG86AA791F" },
   },
 ]

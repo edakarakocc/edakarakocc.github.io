@@ -9,7 +9,7 @@ export const aboutCopy = {
     languages: 'Yabancı diller', native: 'Ana dil', turkish: 'Türkçe', english: 'İngilizce',
     wall: 'Sertifika duvarım', wallIntro: 'Belgeler ve kazanımlar, tek bir yerde. Detaylar için bir çerçeveye tıkla.',
     certificates: 'sertifika', wallNote: 'Kurs sertifikaları, başarı ve katılım belgeleri.',
-    detail: 'Sertifika detayı', close: 'Kapat', url: 'Yeterlilik URL’si', verify: 'Yeterliliği doğrula', portal: 'Doğrulama portalı',
+    detail: 'Sertifika detayı', close: 'Kapat', url: 'Yeterlilik URL’si', verify: 'Yeterliliği doğrula',
     learning: 'Öğrenmeye devam.', learningIntro: 'Şu anda devam ettiğim eğitim ve programlar.',
     ongoing: 'Devam ediyor', fieldLabel: 'Alan',
     courses: [
@@ -29,7 +29,7 @@ export const aboutCopy = {
     languages: 'Languages', native: 'Native', turkish: 'Turkish', english: 'English',
     wall: 'My certificate wall', wallIntro: 'My certificates and achievements in one place. Select a frame for details.',
     certificates: 'certificates', wallNote: 'Course certificates, achievements and participation.',
-    detail: 'Certificate details', close: 'Close', url: 'Credential URL', verify: 'Verify credential', portal: 'Verification portal',
+    detail: 'Certificate details', close: 'Close', url: 'Credential URL', verify: 'Verify credential',
     learning: 'Still learning.', learningIntro: 'The course and programme I’m currently taking part in.',
     ongoing: 'In progress', fieldLabel: 'Field',
     courses: [

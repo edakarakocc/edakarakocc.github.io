@@ -118,10 +118,7 @@ body:has(.ab-detail[open]) {overflow:hidden}
 .ab-detail-copy small {display:block;font-size:11px;line-height:16px}
 .ab-detail-copy>div>small:first-child {text-transform:uppercase;font-size:10px;margin-bottom:4px}
 .ab-detail-copy a {color:var(--link)}
-.ab-modal-actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.ab-modal-actions :is(a,button) {display:inline-flex;align-items:center;min-height:40px;padding:8px 18px;border:1px solid var(--outline);border-radius:999px;font:500 12px/18px Inter,sans-serif}
-.ab-modal-actions a {background:var(--button);color:var(--button-text);border-color:transparent}
-.ab-modal-actions button {color:var(--text)}
+.ab-detail-copy .ab-verify {display:inline-flex;align-items:center;justify-self:start;min-height:40px;padding:8px 18px;border:1px solid transparent;border-radius:999px;background:var(--button);color:var(--button-text);font:500 12px/18px Inter,sans-serif}
 @media(max-width:1024px) {
   .ab-intro {grid-template-columns:1fr;gap:24px}
   .ab-profile-card {width:100%;max-width:380px}
