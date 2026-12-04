@@ -701,12 +701,64 @@ export const projects: Project[] = [
   },
   {
     slug: 'ziyaretci-yonetim', year: 2024, name: bilingual('Ziyaretçi Yönetim Sistemi', 'Visitor Management System'),
-    purpose: bilingual('Bir yazılım festivalindeki kayıt ve giriş kodu işlemlerini tek bir komut satırı aracında toplamak.', 'Bring software festival registration and entry-code operations together in a single command-line tool.'),
     cover: bilingual('covers/optimized/ziyaretci-yonetim-tr.webp', 'covers/optimized/ziyaretci-yonetim-en.webp'),
     flushCover: true,
     summary: bilingual('Bir yazılım festivali için katılımcı kaydı ve giriş kodu yönetimi.', 'Attendee registration and entry codes for a software festival.'),
-    detail: bilingual('Komut satırı menüsünden yeni katılımcı eklenebiliyor ve kayıtlar kimlik numarasıyla sorgulanabiliyor. Uygulama, kayıtlı katılımcılar için giriş kodu ve parola üretiyor. Kayıtlar metin dosyalarında saklanıyor.', 'The command-line menu supports attendee registration and lookup by ID. The application generates an entry code and password for registered attendees and stores records in text files.'),
-    categories: ['design'], stack: { languages: ['Python'] }, repository: 'ZiyaretciYonetimSistemi',
+    detailSummary: bilingual(
+      'Bir yazılım festivali için katılımcı kaydı, ID ile sorgulama ve örnek giriş kodu üretimini bir araya getiren Python konsol uygulaması.',
+      'A Python command-line tool for registering software festival attendees, looking them up by ID and generating sample entry codes.',
+    ),
+    overview: [
+      bilingual(
+        'Komut satırı menüsünden katılımcının adı, soyadı, ID’si ve doğum ayı girilir. Uygulama kayıtları virgülle ayrılmış satırlar olarak saklar. Kayıt eklerken mevcut bir ID girilirse yeni bir ID ister.',
+        'The command-line menu collects each attendee’s first name, last name, ID and birth month. The application stores each record as a comma-separated line and prompts for a different ID if the one entered is already in use.',
+      ),
+      bilingual(
+        'Kayıtlı katılımcılar için üretilen tek giriş değeri, katılımcı ID’siyle birlikte ayrı bir metin dosyasına eklenir. Anlık üretimde değer doğrudan girilen bilgilerden hesaplanır ve terminalde gösterilir. Galerideki terminal görüntüleri örnek katılımcı verileriyle alınmıştır.',
+        'For a registered attendee, the app generates one entry value and appends it alongside the attendee ID in a separate text file. The instant option derives and prints a value from the fields entered in the terminal. The gallery shows a session run with sample attendee data.',
+      ),
+    ],
+    purpose: bilingual(
+      'Festivalde katılımcı kaydı açmayı, ID ile kayıt bulmayı ve örnek giriş değeri üretmeyi tek bir menüde toplamak. Proje, Python’da dosya işlemleri ve modüler program yapısı üzerine bir eğitim çalışmasıdır.',
+      'Bring together festival registration, ID-based lookup and sample entry-code generation in one menu. The project is an exercise in Python file handling and modular program structure.',
+    ),
+    featureGroups: [
+      {
+        title: bilingual('Katılımcı işlemleri', 'Attendee operations'),
+        items: [
+          bilingual('Yeni kayıt ekleme ve kullanılan bir ID için yeni değer isteme.', 'Adds attendee records and prompts for an alternative when an ID already exists.'),
+          bilingual('ID ile tek bir kaydı görüntüleme ve eşleşme bulunamadığında kullanıcıya bilgi verme.', 'Looks up individual records by ID and reports when no match is found.'),
+        ],
+      },
+      {
+        title: bilingual('Menü ve dosya yapısı', 'Menu and file structure'),
+        items: [
+          bilingual(
+            'main.py menüyü ve kullanıcı seçimlerini yönetir. islemler.py kayıt ekleme, sorgulama ve kod üretme işlemlerini içerir.',
+            'main.py handles the menu and dispatches user choices. islemler.py implements registration, lookup and code generation.',
+          ),
+          bilingual(
+            'Katılımcı ve kod dosyaları ayrı tutulur. ID sorgusu, katılımcı dosyasını satır satır okuyup virgülle ayrılmış alanları karşılaştırır.',
+            'Attendee records and generated codes are kept in separate files. An ID lookup reads the attendee file line by line and compares the comma-separated ID field.',
+          ),
+        ],
+      },
+    ],
+    gallery: [
+      { file: 'evidence/ziyaretci-yonetim/01-ana-menu.png', caption: bilingual('Ana menü · Kayıt, sorgulama ve kod üretme seçenekleri', 'Main menu · Registration, lookup and code-generation options') },
+      { file: 'evidence/ziyaretci-yonetim/02-katilimci-kaydi.png', caption: bilingual('Katılımcı kaydı · Örnek kaydın eklenmesi', 'Attendee registration · Adding a sample record') },
+      { file: 'evidence/ziyaretci-yonetim/03-katilimci-sorgulama.png', caption: bilingual('Katılımcı sorgulama · ID ile bulunan kaydın ayrıntıları', 'Attendee lookup · Details of the record found by ID') },
+      { file: 'evidence/ziyaretci-yonetim/04-kayitli-katilimci-kodu.png', caption: bilingual('Kayıtlı katılımcı · Örnek giriş değerinin dosyaya yazılması', 'Registered attendee · Saving a sample entry value to a file') },
+      { file: 'evidence/ziyaretci-yonetim/05-anlik-kod.png', caption: bilingual('Anlık üretim · Girilen örnek bilgilerle hesaplanan değer', 'Instant generation · A value derived from sample input') },
+    ],
+    categories: ['design'],
+    highlights: ['Python'],
+    stack: {
+      languages: ['Python'],
+      interface: [bilingual('Komut satırı (CLI)', 'Command line (CLI)')],
+      backend: [bilingual('Virgülle ayrılmış metin dosyaları', 'Comma-separated text files')],
+    },
+    repository: 'ZiyaretciYonetimSistemi',
   },
   {
     slug: 'hastane', year: 2024, name: bilingual('Hastane Yönetim Sistemi', 'Hospital Management System'),
