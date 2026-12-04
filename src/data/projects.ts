@@ -762,12 +762,71 @@ export const projects: Project[] = [
   },
   {
     slug: 'hastane', year: 2024, name: bilingual('Hastane Yönetim Sistemi', 'Hospital Management System'),
-    purpose: bilingual('Bir hastanedeki farklı rollerin bilgilerini nesne yönelimli bir uygulamada modellemek.', 'Model the information associated with different hospital roles in an object-oriented application.'),
     cover: bilingual('covers/optimized/hastane-tr.webp', 'covers/optimized/hastane-en.webp'),
     flushCover: true,
     summary: bilingual('Hasta ve hastane personeli kayıtlarının modellenmesi.', 'Modelling patient and hospital staff records.'),
-    detail: bilingual('Hasta, doktor, hemşire ve diğer personelin yönetimini bir Python uygulamasında modelledim. Çalışma, hastane yönetimi senaryosu üzerinden yazılım geliştirme pratiği sunuyor.', 'I modelled the management of patients, doctors, nurses and other staff in Python, using a hospital scenario to practise software development.'),
-    categories: ['design'], stack: { languages: ['Python'] }, repository: 'HastaneYonetimSistemi',
+    detailSummary: bilingual(
+      'Örnek hasta, doktor, hemşire ve personel kayıtlarını nesne yönelimli Python sınıflarıyla modelleyen ve pandas ile özetleyen bir konsol uygulaması.',
+      'A Python console application that models sample patient, doctor, nurse and staff records with classes and summarises them with pandas.',
+    ),
+    overview: [
+      bilingual(
+        'Program, çalıştırıldığında örnek hasta ve personel nesnelerini oluşturur. Nesneler önce Python listelerinde tutulur. Ana dosya, alanları erişim metotlarıyla okuyup demetlere dönüştürür ve bunları bellekte tek bir pandas DataFrame’de birleştirir.',
+        'On startup, the program creates sample patient and staff objects and holds them in Python lists. The entry script reads their fields through getters, converts them to tuples and combines them in an in-memory pandas DataFrame.',
+      ),
+      bilingual(
+        'Birleşik tablo ve veri özetleri terminale yazdırılır. Çıktılar arasında uzmanlık başına doktor sayısı, deneyim özeti, maaş ve doğum yılı filtreleri ile seçili sütunlardan oluşturulan bir tablo yer alır. Galerideki çıktılar örnek verilerle yapılan çalıştırmadan alınmıştır.',
+        'The program prints the combined table and summaries to the terminal. It includes doctor counts by specialty, an experience summary, salary and birth-year filters, and a table of selected columns. The gallery shows output captured from a run with sample data.',
+      ),
+    ],
+    purpose: bilingual(
+      'Hastane senaryosu üzerinden kalıtım ve kapsüllemeyi uygulamak, farklı sınıflardaki bilgileri ortak bir tabloya dönüştürmek ve pandas ile gruplama, sıralama ve filtreleme pratiği yapmak.',
+      'Practise inheritance and encapsulation in a hospital scenario, convert fields from different classes into a shared table, and use pandas to group, sort and filter the records.',
+    ),
+    featureGroups: [
+      {
+        title: bilingual('Nesne yönelimli model', 'Object-oriented model'),
+        items: [
+          bilingual(
+            'Doktor ve Hemsire, Personel sınıfından türetilir ve ortak alanlarını super() ile başlatır. Hasta ayrı bir sınıftır ve doktor ile hemşire bilgileri için alanlar tanımlar.',
+            'Doktor and Hemsire inherit from Personel and initialise shared fields through super(). Hasta is a separate class with fields for doctor and nurse information.',
+          ),
+          bilingual(
+            'Sınıflar, çift alt çizgili alanları getter ve setter metotlarıyla kapsüller. Doktor ve hemşire sınıfları __str__ metodunu yeniden tanımlar. Böylece aynı str() çağrısı, nesnenin türüne göre farklı alanlar gösterir.',
+            'The classes encapsulate double-underscore attributes through getters and setters. Doctor and nurse classes override __str__, so the same str() call returns the fields specific to each object’s type.',
+          ),
+        ],
+      },
+      {
+        title: bilingual('Tablo işlemleri ve özetler', 'Table operations and summaries'),
+        items: [
+          bilingual(
+            'groupby ve size ile uzmanlık başına doktor sayısı hesaplanır. Ayrı bir filtre, beş yıldan fazla deneyimi olan doktorları sayar.',
+            'The script uses groupby and size to count doctors by specialty. A separate filter counts doctors with more than five years of experience.',
+          ),
+          bilingual(
+            'Birleşik tablo ada göre sıralanır. Maaşı 7.000 TL’nin üzerinde olan kayıtlar ve doğum yılı 1990 veya sonrasındaki hasta kayıtları ayrı çıktılarda gösterilir.',
+            'The combined table is sorted by first name. Records with a salary above TRY 7,000 and patients born in or after 1990 are printed separately.',
+          ),
+        ],
+      },
+    ],
+    gallery: [
+      { file: 'evidence/hastane/01-birlesik-kayit-tablosu.png', caption: bilingual('Birleşik kayıt tablosu · Örnek hasta ve personel nesnelerinden oluşturulan DataFrame', 'Combined records · DataFrame built from sample patient and staff objects') },
+      { file: 'evidence/hastane/02-doktor-ozeti.png', caption: bilingual('Doktor özeti · Uzmanlığa göre gruplama ve deneyim sayımı', 'Doctor summary · Counts by specialty and experience') },
+      { file: 'evidence/hastane/03-maas-filtresi.png', caption: bilingual('Maaş filtresi · 7.000 TL’nin üzerindeki örnek kayıtlar', 'Salary filter · Sample records above TRY 7,000') },
+      { file: 'evidence/hastane/04-dogum-yili-filtresi.png', caption: bilingual('Doğum yılı filtresi · 1990 ve sonrasında doğan örnek hastalar', 'Birth-year filter · Sample patients born in or after 1990') },
+      { file: 'evidence/hastane/05-secilmis-sutunlar.png', caption: bilingual('Seçili sütunlar · Birleşik veriden oluşturulan özet tablo', 'Selected columns · A summary table from the combined records') },
+    ],
+    categories: ['design'],
+    highlights: ['Python'],
+    stack: {
+      languages: ['Python'],
+      frameworks: ['pandas'],
+      interface: [bilingual('Terminal çıktısı', 'Terminal output')],
+      modelling: [bilingual('Kalıtım', 'Inheritance'), bilingual('Kapsülleme', 'Encapsulation'), bilingual('Polimorfizm', 'Polymorphism')],
+    },
+    repository: 'HastaneYonetimSistemi',
   },
   {
     slug: 'kutuphane', year: 2024, name: bilingual('Kütüphane Envanter Sistemi', 'Library Inventory System'),
